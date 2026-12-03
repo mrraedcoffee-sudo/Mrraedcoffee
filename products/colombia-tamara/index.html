@@ -292,7 +292,7 @@ nav.main{display:none}
   <a href="#roastery">المحمصة</a><a href="#story">قصتنا</a>
  </nav>
  <a class="logo2" href="#home" aria-label="مستر رائد — الرئيسية"><img src="../../img/d/logo-h.png" alt="مستر رائد"></a>
- <nav class="nv nv-l" aria-label="روابط إضافية"><a href="#branches">الفروع</a><a href="../../wholesale/">للشركات والكافيهات</a></nav>
+ <nav class="nv nv-l" aria-label="روابط إضافية"><a href="../../wholesale/">للشركات والكافيهات</a></nav>
  <div class="icons">
   <a class="ic0" href="#search" aria-label="ابحث في المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
   <a class="ic0" id="acc" href="#account" aria-label="طلباتي ومفضلتي على الجهاز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
@@ -398,7 +398,7 @@ function track(ev,d={}){const items=(d.items||[]).map(i=>{const p=byId(i.id)||i;
  try{if(window.fbq){fb?fbq('track',fb,{value:val,currency:'EGP',content_ids:items.map(i=>i.item_id),content_type:'product'}):fbq('trackCustom',ev,{value:val,currency:'EGP'})}}catch(e){}}
 function initChrome(){
  const crops=P.filter(p=>p.coffee);$('#ddCrops').innerHTML=crops.map(p=>`<a href="${purl(p)}">${esc(p.n)}</a>`).join('');
- $('#nav').innerHTML=[['shop','تسوق — كل المنتجات'],['shop-espresso','إسبريسو',1],['shop-filter','V60 وفلتر',1],['shop-turkish','تركي مختص',1],['shop-extras','ماتشا وفرابيه',1],['collection','محاصيلنا'],['roastery','المحمصة'],['story','قصتنا'],['branches','الفروع'],['wholesale','للشركات والكافيهات'],['quiz','اعرف ذوقك'],['guide','دليل التحضير'],['account','طلباتي ومفضلتي']].map(n=>`<a href="#${n[0]}" class="${n[2]?'sub':''}">${n[1]}</a>`).join('');
+ $('#nav').innerHTML=[['shop','تسوق — كل المنتجات'],['shop-espresso','إسبريسو',1],['shop-filter','V60 وفلتر',1],['shop-turkish','تركي مختص',1],['shop-extras','ماتشا وفرابيه',1],['collection','محاصيلنا'],['roastery','المحمصة'],['story','قصتنا'],['wholesale','للشركات والكافيهات'],['quiz','اعرف ذوقك'],['guide','دليل التحضير'],['account','طلباتي ومفضلتي']].map(n=>`<a href="#${n[0]}" class="${n[2]?'sub':''}">${n[1]}</a>`).join('');
  $('#freeShipTxt').textContent='شحن مجاني للطلبات فوق '+ar(FREE_SHIP)+' جنيه';
 }
 function loadTags(){try{if(GA4_ID){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA4_ID)}
@@ -612,7 +612,7 @@ function route(){
  else if(h==='account')html=account();
  else if(h==='story')html=story();else if(h==='wholesale')html=wholesale();
  else if(h==='guide'||h.startsWith('guide-'))html=guide(h.slice(6));
- else if(h==='branches')html=branches();else if(h==='contact')html=contact();else if(h==='faq')html=faq();
+ else if(h==='branches'){location.replace('#home');return}else if(h==='contact')html=contact();else if(h==='faq')html=faq();
  else if(POL[h])html=policy(h);else html=notFound();
  view.innerHTML=html;document.body.classList.toggle('has-bar',h.startsWith('product-'));after&&after();
  $('#nav').classList.remove('open');document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
