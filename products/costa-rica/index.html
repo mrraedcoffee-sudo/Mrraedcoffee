@@ -293,14 +293,14 @@ nav.main{display:none}
 .vframe video{width:100%;height:100%;object-fit:cover;display:block}
 .sarr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(42,23,19,.55);color:#FCE7CF;display:grid;place-items:center;cursor:pointer;z-index:3}
 .sarr.prev{right:14px}.sarr.next{left:14px}
-.dots{position:absolute;bottom:4.2vw;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots{position:absolute;bottom:6vw;left:12.6%;display:flex;gap:8px;z-index:3;background:rgba(42,23,19,.55);padding:7px 10px;border-radius:99px}
 .dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(252,231,207,.45);cursor:pointer;padding:0;transition:width .25s}
 .dots button.on{width:28px;background:#FCE7CF}
 @media(max-width:900px){
  .vin{grid-template-columns:1fr;padding:22px 20px 40px;text-align:center;justify-items:center;gap:18px}
  .vframe{order:-1;height:auto;width:min(62vw,300px)}
  .vtx h2{font-size:clamp(30px,8vw,42px)}.vtx .rl{width:90px;margin:0 auto 12px}.vtx p{font-size:17px;margin:0 auto 16px}.vtx .btn{min-height:48px;padding:0 24px;font-size:16px}
- .dots{bottom:12px}.sarr{top:150px;width:40px;height:40px}}
+ .dots{bottom:12px;left:50%;transform:translateX(-50%)}.sarr{top:150px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
