@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrraedcoffee-sudo.github.io/Mrraedcoffee/sitemap.xml
