@@ -289,13 +289,17 @@ nav.main{display:none}
  .roast3 .txt{position:static;width:auto;padding:22px 20px 34px;text-align:center;background:#3a1a0c}
  .roast3 h2{font-size:28px;margin-bottom:8px}.roast3 p{font-size:16px;margin-bottom:16px}.roast3 .btn{min-height:46px;padding:0 22px;font-size:15px}}
 
-.v60s{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;background-color:#2A1713;color:#FCE7CF;border-radius:28px;padding:44px 56px;overflow:hidden}
-.v60t h2{color:#FCE7CF;margin:0 0 12px}.v60t .rl{display:block;width:90px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#c0622c 30%,#e08a4f);margin:0 0 18px auto}
-.v60t p{color:#f1dcc4;font-size:17px;margin:0 0 10px;max-width:46ch}.v60b{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.v60s{background-color:#2A1713;color:#FCE7CF;border-radius:28px;padding:44px 56px;overflow:hidden}
+.v60h{text-align:center;margin-bottom:30px}.v60h h2{color:#FCE7CF;margin:0 0 12px}.v60s .rl{display:block;width:90px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#c0622c 30%,#e08a4f);margin:0 auto 14px}.v60h p{color:#f1dcc4;margin:0}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vcard{margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}.vcard .v60v{width:min(300px,100%)}.vcard figcaption{max-width:400px}.v60b{justify-content:center}
+.vcard h3{color:#FCE7CF;font-size:21px;line-height:1.4;margin:0 0 10px}.vcard p{color:#f1dcc4;font-size:16px;margin:0}
+.v60b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.v60s .btn{min-height:44px;padding:0 18px;font-size:15px}
 .v60s .btn.ghost{background:transparent;border:1.5px solid rgba(252,231,207,.6);color:#FCE7CF}
-.v60v{justify-self:center;width:min(320px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#000}
+.v60v{width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#000}
 .v60v video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:900px){.v60s{grid-template-columns:1fr;padding:30px 20px;text-align:center;gap:26px}.v60t .rl{margin:0 auto 16px}.v60t p{margin-inline:auto}.v60b{justify-content:center}.v60v{width:min(300px,80vw)}}
+@media(max-width:900px){.v60s{padding:30px 16px}.vcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.vcards::-webkit-scrollbar{display:none}
+ .vcard{flex:0 0 78%;scroll-snap-align:center}.vcard .v60v{width:100%}}
 /* السلايدر */
 .slider{position:relative;background:#3a1a0c}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.track::-webkit-scrollbar{display:none}
@@ -448,8 +452,8 @@ function track(ev,d={}){const items=(d.items||[]).map(i=>{const p=byId(i.id)||i;
  const fb={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout'}[ev];
  try{if(window.fbq){fb?fbq('track',fb,{value:val,currency:'EGP',content_ids:items.map(i=>i.item_id),content_type:'product'}):fbq('trackCustom',ev,{value:val,currency:'EGP'})}}catch(e){}}
 let slT=null;
-function initV60(){const v=$('#v60vid');if(!v)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.controls=true;return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});io.observe(v)}
+function initV60(){const vs=[...document.querySelectorAll('video.lv')];if(!vs.length)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){vs.forEach(v=>v.controls=true);return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v))}
 function initSlider(){const tr=$('#track');if(!tr)return;const slides=[...tr.children],dots=[...document.querySelectorAll('.dots button')],vid=$('#reel');
  if(vid&&!vid.src){const tall=matchMedia('(max-width:900px)').matches;if(tall)vid.poster=vid.dataset.tallposter;vid.src=tall?vid.dataset.tall:vid.dataset.wide}
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0;
@@ -533,7 +537,11 @@ function home(){
  <section class="band" style="padding-bottom:0"><div class="wrap"><h2>رحلة الكيس من المزرعة لفنجانك</h2>${UL}<p class="mut" style="max-width:40em">كل كيس بيعدّي على خمس محطات قبل ما يوصلك، وتاريخ التحميص مكتوب عليه.</p>
  <div class="jr"><svg class="jline" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C60 6 140 6 200 22S330 40 400 22 530 4 600 22 730 40 800 22 940 6 1000 22" stroke="#A34627" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/></svg>
  <ol class="steps5">${[['اختيار المحصول','بنتذوق ونقيّم كل محصول قبل ما نشتريه'],['التحميص','بروفايل خاص لكل محصول، على دفعات صغيرة'],['ضبط الجودة','بنتذوق كل دفعة قبل التعبئة'],['التعبئة','كيس بصمام يحافظ على الطزاجة'],['التوصيل','لحد باب البيت في كل المحافظات']].map(x=>`<li><span class="dot"></span><b>${x[0]}</b><span class="small mut">${x[1]}</span></li>`).join('')}</ol></div></div></section>
- <section class="wrap band"><div class="v60s contour"><div class="v60t"><h2>جديد عندنا: ماكينة V60</h2><span class="rl"></span><p>كوب الفلتر بيتحضّر قدامك بوزن ووقت مظبوطين، عشان يطلع بنفس الطعم كل مرة.</p><p>عايز تعمله في البيت؟ اختار بن الفلتر وامشي على دليل التحضير.</p><div class="v60b"><a class="btn white" href="#shop-filter">بن فلتر V60 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn ghost" href="${ROOT}v60/">دليل تحضير V60</a></div></div><div class="v60v"><video id="v60vid" muted loop playsinline preload="none" poster="${ROOT}img/d/v60-poster.jpg" aria-label="فيديو ماكينة V60 الجديدة في مستر رائد: تحضير كوب فلتر خطوة بخطوة"><source src="${ROOT}img/d/v60.mp4" type="video/mp4"></video></div></div></section>
+ <section class="wrap band"><div class="v60s contour"><div class="v60h"><h2>جوّه مستر رائد</h2><span class="rl"></span><p>من الفرع: كوبايتك بتتعمل قدامك بنفس الدقة كل مرة.</p></div>
+  <div class="vcards">
+   <figure class="vcard"><div class="v60v"><video class="lv" muted loop playsinline preload="none" poster="${ROOT}img/d/v60-poster.jpg" aria-label="فيديو ماكينة V60 الجديدة في مستر رائد: تحضير كوب فلتر خطوة بخطوة"><source src="${ROOT}img/d/v60.mp4" type="video/mp4"></video></div><figcaption><h3>جديد عندنا: ماكينة V60</h3><p>كوب الفلتر بيتحضّر بوزن ووقت مظبوطين، عشان يطلع بنفس الطعم كل مرة.</p><div class="v60b"><a class="btn white" href="#shop-filter">بن فلتر V60 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn ghost" href="${ROOT}v60/">دليل التحضير</a></div></figcaption></figure>
+   <figure class="vcard"><div class="v60v"><video class="lv" muted loop playsinline preload="none" poster="${ROOT}img/d/espresso-poster.jpg" aria-label="فيديو مشروب يوم الجمعة في مستر رائد: إسبريسو سبيشالتي ريسرف بيتقدّم مع كوباية مية"><source src="${ROOT}img/d/espresso.mp4" type="video/mp4"></video></div><figcaption><h3>مشروب يوم الجمعة: إسبريسو سبيشالتي ريسرف</h3><p>شوت إسبريسو بيتقدّم مع كوباية مية، عشان تدوق القهوة صافية.</p><div class="v60b"><a class="btn white" href="#shop-espresso">بن إسبريسو <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn ghost" href="${ROOT}espresso/">دليل التحضير</a></div></figcaption></figure>
+  </div></div></section>
  <section class="band"><div class="wrap"><h2>اتعلم تحضّر قهوتك صح</h2>${UL}<div class="gcards">
  ${[['v60','Pour over · V60','فلتر V60','طعم أنضف ونوتات أوضح، أحسن طريقة تدوق بيها السينجل أوريجن.'],['espresso','Espresso','إسبريسو','الطحنة والنسبة المظبوطة علشان شوت متوازن في البيت.'],['turkish','Turkish','قهوة تركي مختصة','القهوة المصرية اللي بنحبها، بس بن مختص.']].map(g=>`<a class="gcard" href="#guide-${g[0]}"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/></svg></i><p class="eye" style="margin:10px 0 4px">${g[1]}</p><h3>${g[2]}</h3><p class="small mut">${g[3]}</p><span class="more">اقرأ الدليل</span></a>`).join('')}</div></div></section>
  <section class="wrap"><div class="panel rust contour split" style="align-items:center"><div><h2>عندك كافيه أو مطعم؟</h2>${ULL}<p class="mut" style="margin:0">بن بالجملة بتحميص ثابت وأسعار خاصة. كلمنا وهنظبطلك العرض المناسب.</p></div>
