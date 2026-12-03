@@ -333,6 +333,7 @@ nav.main{display:none}
 @media(max-width:900px){.cfg{grid-template-columns:1fr;text-align:center;gap:24px;padding-block:24px}.cf .rl,.disc .rl{margin:0 auto 14px}.cft p{margin-inline:auto}.cfm{justify-self:center;width:min(260px,70vw)}.cfleaf{height:170px;opacity:.5}
  .dg{grid-template-columns:1fr;text-align:center;padding:26px 18px;margin-inline:14px;width:auto}.dt p{margin-inline:auto}.dcode{justify-content:center}.dm{order:-1}.dleaf{height:130px;left:-40px;bottom:-40px}
  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fd{padding:20px 14px 24px}}
+@media(max-width:900px){.wa{width:46px;height:46px;bottom:14px;left:12px;opacity:.92}.wa svg{width:24px;height:24px}}
 /* السلايدر */
 .slider{position:relative;background:#3a1a0c}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.track::-webkit-scrollbar{display:none}
@@ -596,10 +597,10 @@ function product(id){
  const rv=LS.get('rev_'+id,[]),sim=P.filter(x=>x.id!==id&&!x.tool&&x.cat.some(c=>p.cat.includes(c))).concat(P.filter(x=>x.id!==id&&x.coffee)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
  const g=p.coffee?GUIDES.find(g=>g.fit.includes(p.cat[0]))||GUIDES[0]:null,G=gallery(p);
  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
- const eye=p.coffee?(KIND(p)==='بلند'?'Blend':'Single origin')+' · '+esc(p.en.split(' — ')[0]):esc(p.en);
+ const eye=p.coffee?(KIND(p)==='بلند'?'بلند':'سينجل أوريجن')+(p.origin?' · '+esc(p.origin):''):esc(KIND(p));
  return `<section class="band" style="padding-top:28px"><div class="wrap"><div class="crumb"><a href="#home">الرئيسية</a> / <a href="#shop">${KIND(p)}</a> / ${esc(p.n)}</div><div class="pd">
  <div>${G.length?`<div class="main"><img id="mainImg" src="${G[0]}" alt="${esc(p.n)}">${p.isNew?'<span class="badge" style="top:22px;inset-inline-start:22px">جديد</span>':''}</div><div class="thumbs">${G.slice(0,4).map((s,i)=>`<button data-img="${s}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:`<div class="main" style="aspect-ratio:4/3">${pimg(p)}</div>`}</div>
- <div><p class="eye lat">${eye}</p><h1 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:6px">${esc(p.n)}</h1><p class="mut" style="font-size:17px">${esc(p.d)}</p>
+ <div><p class="eye">${eye}</p><h1 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:6px">${esc(p.n)}</h1><p class="mut" style="font-size:17px">${esc(p.d)}</p>
  ${p.notes&&p.notes.length?`<div class="chips" style="margin-bottom:12px">${p.notes.map(n=>`<span class="chip" style="font-size:14px;padding:4px 14px;background:#fff;border:1px solid var(--line)">${esc(n)}</span>`).join('')}</div>`:''}
  <p class="price" style="font-size:34px;margin:6px 0">${egp(p.price)} <span class="small mut" style="font:500 15px 'IBM Plex Sans Arabic'">/ ${esc(p.w)}</span></p>${p.coffee?`<div class="facts">${[['الأصل',p.origin],['المعالجة',p.process],['التحميص',p.roast],['الأنسب لـ',SUIT(p)],['الوزن',p.w]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('')}</div>`:''}
  ${p.coffee?`<b>الطحنة</b><div class="gchips" style="margin:8px 0 10px">${METHODS.map(m=>`<button data-g="${m[0]}" class="${m[0]===gSel?'on':''}">${m[0]==='beans'?'حبوب كاملة':m[1]}</button>`).join('')}</div>
@@ -615,8 +616,8 @@ function product(id){
  <details><summary>وصفة مقترحة: ${g.n}</summary><div class="guide"><div><span class="small mut">القهوة</span><b>${g.coffee}</b></div><div><span class="small mut">المياه</span><b>${g.water}</b></div><div><span class="small mut">الحرارة</span><b>${g.temp}</b></div><div><span class="small mut">الوقت</span><b>${g.time}</b></div></div><a href="#guide-${g.id}">الدليل الكامل</a></details>
  <details><summary>التخزين</summary><p>احفظ الكيس مقفول بعيد عن الضوء والحرارة والرطوبة، ومن غير تلاجة. أحسن طعم في الأسابيع الأولى بعد التحميص، والقهوة المطحونة تُستهلك أسرع.</p></details>`:''}
  ${p.rec?p.rec.map((r,i)=>`<details ${i?'':'open'}><summary>طريقة التحضير: ${r[0]}</summary><ol class="st">${r[1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join(''):''}
- <details><summary>تقييمات العملاء (${ar(rv.length)})</summary>${rv.length?rv.map(r=>`<p><b>${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</b> ${esc(r.t)}</p>`).join(''):'<p class="mut">لا توجد تقييمات بعد.</p>'}
- <form id="rvf"><label for="rs">تقييمك</label><select id="rs"><option value="5">٥ — ممتاز</option><option value="4">٤</option><option value="3">٣</option><option value="2">٢</option><option value="1">١</option></select><label for="rt">رأيك</label><textarea id="rt" maxlength="400"></textarea><p class="err" id="rerr"></p><button class="btn ghost mini">إرسال التقييم</button></form></details>
+ ${rv.length?`<details><summary>تقييمات العملاء (${ar(rv.length)})</summary>${rv.map(r=>`<p><b>${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</b> ${esc(r.t)}</p>`).join('')}
+ <form id="rvf"><label for="rs">تقييمك</label><select id="rs"><option value="5">٥ — ممتاز</option><option value="4">٤</option><option value="3">٣</option><option value="2">٢</option><option value="1">١</option></select><label for="rt">رأيك</label><textarea id="rt" maxlength="400"></textarea><p class="err" id="rerr"></p><button class="btn ghost mini">إرسال التقييم</button></form></details>`:''}
  </div></div>
  ${p.stock?`<div class="buybar"><div><b class="price" style="font-size:18px">${egp(p.price)}</b><div class="small mut">${esc(p.w)}</div></div><button class="btn" data-buy="1">أضف للسلة</button></div>`:''}${sim.length?`<h2 style="margin-top:56px">ممكن يعجبك كمان</h2><div class="rel">${sim.map(s=>`<a class="relc" href="${purl(s)}">${s.coffee||s.pack?`<img src="${pimgSrc(s)}" alt="" ${s.pack?'style="object-fit:contain;background:#efe3cf"':''}>`:s.ill?`<img src="${ROOT}img/ill-${s.ill}.jpg" alt="">`:''}<div><h3 style="margin:0">${esc(s.n)}</h3><span class="price" style="font-size:17px">${egp(s.price)}</span></div></a>`).join('')}</div>`:''}</div></section>`;
 }
