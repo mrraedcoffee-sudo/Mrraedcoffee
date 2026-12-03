@@ -54,7 +54,7 @@ a{color:inherit}p{margin:0 0 1em}img{max-width:100%}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:14px;min-height:76px}
 .logo{display:flex;align-items:center;margin-inline-end:8px}.logo img{height:58px;width:auto}
-nav.main{display:flex;gap:2px;margin-inline-end:auto}nav.main a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;white-space:nowrap;font-size:15px}
+nav.main{gap:2px}nav.main a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;white-space:nowrap;font-size:15px}
 nav.main a.on{color:var(--rust)}
 .ic{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink);text-decoration:none}
 .ic svg{width:20px;height:20px}
@@ -196,19 +196,86 @@ footer b{color:#fff;font-family:Alexandria,Arial}
 .wa svg{width:28px;height:28px;fill:#fff}
 .toast{position:fixed;bottom:84px;inset-inline:16px;margin:auto;max-width:420px;background:var(--br);color:#F2E2C9;padding:14px 18px;border-radius:14px;z-index:40;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;text-align:center}
 .toast.show{opacity:1;transform:none}
+
+/* رأس جديد */
+.topbar{background:var(--deep);color:#F2E2C9;font-size:13px;padding:0}
+.tb{display:flex;justify-content:space-between;align-items:center;min-height:34px;gap:12px}.tbship{display:inline-flex;align-items:center;gap:8px}
+.hdr{position:sticky;top:0;z-index:20;background:#F2E2C9;border:0}
+.hd2{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:18px;min-height:84px;position:relative}
+.nv{display:flex;align-items:center;gap:4px}.nv>a,.ddb{padding:10px 12px;border-radius:10px;text-decoration:none;font:600 16px "IBM Plex Sans Arabic",Arial;color:var(--ink);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nv-l{justify-content:flex-end}
+.logo2{display:block}.logo2 img{height:74px;width:auto;display:block}
+.icons{display:flex;gap:4px}.ic0{position:relative;display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}.ic0 svg{width:24px;height:24px}
+#cnt{position:absolute;top:2px;left:2px;background:var(--rust);color:#fff;border-radius:999px;min-width:18px;height:18px;font:700 11px/18px Montserrat,Arial;text-align:center}
+.dd{position:relative}.ddm{display:none;position:absolute;top:100%;inset-inline-start:0;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(42,23,19,.16);z-index:30}
+.dd.open .ddm{display:block}.ddm a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500}.ddm a:hover,.ddm a:focus-visible{background:#F2E2C9}
+.hwave{position:absolute;top:100%;inset-inline:0;width:100%;height:20px;pointer-events:none}
+#menuBtn{display:none}
+nav.main{display:none}
+@media(max-width:1080px){.hd2{grid-template-columns:auto 1fr auto;min-height:70px}.nv{display:none}#menuBtn{display:grid}.logo2{justify-self:center}.logo2 img{height:54px}#acc{display:none}
+ nav.main.open{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:var(--bg);padding:10px 16px 18px;border-bottom:1px solid var(--line);max-height:75vh;overflow:auto;z-index:25}nav.main a{padding:13px 10px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}nav.main a.sub{padding-inline-start:26px;font-weight:500;color:var(--mut)}}
+@media(max-width:600px){.hide-m{display:none}.tb{justify-content:center}}
+/* أول شاشة جديدة */
+.hero2{position:relative;background:var(--br);color:#F2E2C9;overflow:hidden;padding-top:26px}
+.hero2::before{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:radial-gradient(120% 90% at 50% 100%,#7a3420 0,transparent 70%);opacity:.7}
+.hero2 .in{position:relative;display:grid;grid-template-columns:1.25fr 1.5fr .85fr;align-items:center;gap:clamp(16px,2.5vw,36px);padding-block:clamp(36px,4vw,60px) clamp(60px,6vw,90px)}
+.hero2 h1{font-size:clamp(38px,4.3vw,62px);line-height:1.2;margin-bottom:10px}
+.hero2 .rl{display:block;width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--rust) 30%,#e08a4f);margin:0 0 18px}
+.hero2 p{color:#e4d0b8;font-size:18px;max-width:22em}
+.hero2 .bags{width:100%;border-radius:16px;-webkit-mask-image:radial-gradient(75% 85% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(75% 85% at 50% 50%,#000 70%,transparent 100%)}
+.hero2 .mtc{max-width:none;margin:0;font:800 italic clamp(34px,3.9vw,56px)/1.04 Montserrat,Arial;color:#F2E2C9;letter-spacing:.01em;direction:ltr;text-align:left}
+.mtc+.rl{margin:16px 0 14px;background:linear-gradient(90deg,#e08a4f,var(--rust))}
+.hero2 .eps{max-width:none;margin:0;font:italic 500 clamp(16px,1.4vw,20px)/1.4 Montserrat,Arial;direction:ltr;text-align:left;color:#ead8c2}
+.leaf{position:absolute;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.leaf.l{left:-30px;top:12%;width:clamp(110px,13vw,190px)}
+.hwaves{display:block;width:100%;height:80px;margin-top:-78px;position:relative}
+@media(max-width:900px){.hero2 .in{grid-template-columns:1fr;text-align:center;justify-items:center}.hero2 .bagsw{order:-1;max-width:560px}.hero2 p{margin-inline:auto}.hero2 .rl{margin-inline:auto}.latw{display:none}.leaf.l{width:90px;top:2%;opacity:.8}}
+/* شريط المميزات */
+.feat2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:22px 8px}
+.feat2>div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;border-inline-start:1px solid #d8bf9c}.feat2>div:first-child{border:0}
+.feat2 svg{flex:none;width:40px;height:40px;color:var(--rust)}.feat2 b{display:block;font:700 16px Alexandria,Arial}.feat2 span{font:500 12px Montserrat,Arial;color:var(--mut)}
+@media(max-width:860px){.feat2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feat2>div{justify-content:flex-start;border:0;background:var(--card);border-radius:14px;padding:10px}.feat2 svg{width:30px;height:30px}.feat2 b{font-size:14px;line-height:1.35}.feat2 span{display:none}}
+/* محاصيلنا المميزة */
+.ttl{text-align:center}.ttl h2{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:2px}.ttl h2::before,.ttl h2::after{content:"";width:clamp(30px,9vw,110px);height:2px;background:linear-gradient(90deg,transparent,#C8A15A)}.ttl h2::after{transform:scaleX(-1)}
+.ttl .en{font:600 13px Montserrat,Arial;letter-spacing:.3em;color:var(--ink);margin:0 0 22px}
+.coll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1060px){.coll{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.coll{gap:12px}.cc{grid-template-columns:1fr}.cc img{order:-1;aspect-ratio:16/10}.cc .tx{padding:10px 8px 12px}.cc b{font-size:16px}.cc .e{display:none}.cc .go{padding:4px 12px;font-size:13px}}
+.cc{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;background:#FBF3E6;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(56,31,26,.12);text-decoration:none;min-height:130px}
+.cc .tx{padding:12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.cc b{font:700 18px Alexandria,Arial;line-height:1.3}.cc .s{font-size:14px}.cc .e{font:500 13px Montserrat,Arial;line-height:1.35;margin-top:4px;color:var(--mut)}
+.cc .go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:var(--br);color:#F2E2C9;border-radius:999px;padding:5px 16px;font-weight:600;font-size:14px}
+.cc img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+@media(max-width:560px){.cc{grid-template-columns:1fr}.cc img{order:-1;aspect-ratio:16/10}}
+/* المحمصة */
+.roast{position:relative;background:var(--br);color:#F2E2C9;overflow:hidden;margin-top:clamp(40px,5vw,70px)}
+.roast .in{display:grid;grid-template-columns:.8fr auto 1.3fr 1.2fr;align-items:center;gap:clamp(16px,3vw,40px);padding-block:clamp(34px,4vw,56px)}
+.roast .vr{width:1px;align-self:stretch;background:rgba(242,226,201,.3)}
+.roast h2{font-size:clamp(28px,3.2vw,40px)}.roast p{color:#e4d0b8}
+.roast .ph{border-radius:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);width:100%}
+.roast .lg{width:min(220px,100%);justify-self:center}
+.leaf.r{right:-20px;bottom:-20px;width:clamp(110px,14vw,220px);opacity:.95}
+@media(max-width:900px){.roast .in{grid-template-columns:1fr;text-align:center;justify-items:center}.roast .vr{display:none}.roast .lg{width:150px}.leaf.r{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="topbar">توصيل لكل محافظات مصر<span class="hide-m">، وبن متحمص على دفعات صغيرة في إسكندرية</span></div>
-<header><div class="wrap hd">
- <a class="logo" href="#home" aria-label="مستر رائد — الرئيسية"><img src="img/logo.png" alt="مستر رائد"></a>
- <nav class="main" id="nav"></nav><span class="sp"></span>
- <a class="ic" href="#search" aria-label="ابحث في المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
- <a class="ic" id="acc" href="#account" aria-label="طلباتي ومفضلتي على الجهاز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
- <a class="cartb" href="#cart" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="t">السلة</span><span id="cnt" style="background:#F2E2C9;color:#381F1A;border-radius:999px;min-width:24px;padding:0 6px;text-align:center;font-size:13px;line-height:22px">0</span></a>
+<div class="topbar"><div class="wrap tb"><span class="tbship"><svg width="20" height="16" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 2h15v11H1zM16 6h5l4 4v3h-9z"/><circle cx="6" cy="15" r="2"/><circle cx="20" cy="15" r="2"/></svg> <span id="freeShipTxt">شحن مجاني للطلبات الكبيرة</span></span><span class="hide-m">أرابيكا ١٠٠٪ &nbsp;|&nbsp; محمص في مصر</span></div></div>
+<header class="hdr"><div class="wrap hd2">
  <button class="ic" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div></header>
+ <nav class="nv nv-r" aria-label="القائمة الرئيسية">
+  <div class="dd"><button class="ddb" aria-expanded="false">تسوق <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm"><a href="#shop">كل المنتجات</a><a href="#shop-espresso">إسبريسو</a><a href="#shop-filter">V60 وفلتر</a><a href="#shop-turkish">تركي مختص</a><a href="#shop-extras">ماتشا وفرابيه</a><a href="#shop-tools">أدوات التحضير</a></div></div>
+  <div class="dd"><button class="ddb" aria-expanded="false">محاصيلنا <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="ddCrops"></div></div>
+  <a href="#roastery">المحمصة</a><a href="#story">قصتنا</a>
+ </nav>
+ <a class="logo2" href="#home" aria-label="مستر رائد — الرئيسية"><img src="img/logo.png" alt="مستر رائد"></a>
+ <nav class="nv nv-l" aria-label="روابط إضافية"><a href="#branches">الفروع</a><a href="#wholesale">للشركات والكافيهات</a></nav>
+ <div class="icons">
+  <a class="ic0" href="#search" aria-label="ابحث في المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+  <a class="ic0" id="acc" href="#account" aria-label="طلباتي ومفضلتي على الجهاز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+  <a class="ic0 cartic" href="#cart" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.4 12H6.4z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span id="cnt">0</span></a>
+ </div>
+</div><nav class="main" id="nav" aria-label="قائمة الموبايل"></nav>
+<svg class="hwave" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v8c-200 18-420 18-640 6S240-2 0 14z" fill="#F2E2C9"/></svg></header>
 
 <main id="view"><div class="wrap band"><h1>مستر رائد</h1><p>جارٍ تحميل المتجر…</p></div></main>
 
@@ -286,7 +353,7 @@ const GUIDES=[
 {id:'drip',n:'القهوة المقطرة',coffee:'60 جم',water:'1 لتر',grind:'متوسط',temp:'حسب الماكينة',time:'5–6 دقائق',steps:['ضع ورقة الفلتر واشطفها.','أضف القهوة المطحونة.','املأ خزان المياه.','شغّل الماكينة واتركها تكمّل.','قلّب الإبريق قبل التقديم.'],fit:['filter']},
 {id:'cold',n:'المشروبات الباردة',coffee:'18 جم إسبريسو',water:'150 مل حليب + ثلج',grind:'ناعم',temp:'بارد',time:'دقيقتان',steps:['املأ الكوب بالثلج.','أضف الحليب البارد (أو الماتشا المذابة).','استخلص شوت إسبريسو مزدوج.','صب الإسبريسو فوق الحليب.','حلِّ حسب ذوقك وقلّب.'],fit:['espresso','extras']}
 ];
-const NAV=[['shop','المتجر'],['story','عن مستر رائد'],['quiz','اعرف ذوقك'],['guide','دليل التحضير'],['wholesale','للكافيهات']];
+const NAV_OLD=[['shop','المتجر'],['story','عن مستر رائد'],['quiz','اعرف ذوقك'],['guide','دليل التحضير'],['wholesale','للكافيهات']];
 
 /* ====== التخزين المحلي (للزائر فقط) ====== */
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('mr_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('mr_'+k,JSON.stringify(v))}catch(e){}}};
@@ -303,6 +370,11 @@ function track(ev,d={}){const items=(d.items||[]).map(i=>{const p=byId(i.id)||i;
  try{if(window.gtag)gtag('event',ev,{value:val,currency:'EGP',items})}catch(e){}
  const fb={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout'}[ev];
  try{if(window.fbq){fb?fbq('track',fb,{value:val,currency:'EGP',content_ids:items.map(i=>i.item_id),content_type:'product'}):fbq('trackCustom',ev,{value:val,currency:'EGP'})}}catch(e){}}
+function initChrome(){
+ const crops=P.filter(p=>p.coffee);$('#ddCrops').innerHTML=crops.map(p=>`<a href="${purl(p)}">${esc(p.n)}</a>`).join('');
+ $('#nav').innerHTML=[['shop','تسوق — كل المنتجات'],['shop-espresso','إسبريسو',1],['shop-filter','V60 وفلتر',1],['shop-turkish','تركي مختص',1],['shop-extras','ماتشا وفرابيه',1],['collection','محاصيلنا'],['roastery','المحمصة'],['story','قصتنا'],['branches','الفروع'],['wholesale','للشركات والكافيهات'],['quiz','اعرف ذوقك'],['guide','دليل التحضير'],['account','طلباتي ومفضلتي']].map(n=>`<a href="#${n[0]}" class="${n[2]?'sub':''}">${n[1]}</a>`).join('');
+ $('#freeShipTxt').textContent='شحن مجاني للطلبات فوق '+ar(FREE_SHIP)+' جنيه';
+}
 function loadTags(){try{if(GA4_ID){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA4_ID)}
  if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView')}}catch(e){}}
 function toast(t,go){const e=$('#toast');e.textContent=t;if(go){const a=document.createElement('a');a.href='#cart';a.textContent='عرض السلة';e.append(a)}e.style.pointerEvents=go?'auto':'none';e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),go?4000:2400)}
@@ -339,13 +411,18 @@ let homeCat='all',QZ={m:'',t:''};
 const HCATS=[['all','الكل'],['single','سينجل أوريجن'],['espresso','إسبريسو'],['filter','فلتر'],['turkish','قهوة تركي مختصة'],['extras','ماتشا وفرابيه']];
 function homeList(){const L=P.filter(p=>!p.tool&&(homeCat==='all'||(homeCat==='single'?KIND(p)==='سينجل أوريجن':p.cat.includes(homeCat))));return L.map(card).join('')}
 function home(){
- return `<section class="hero contour"><div class="wrap in">
- <div><p class="eye" style="color:var(--peach)">A journey in every cup</p><h1>أكتر من<br>مجرد قهوة</h1>
- <p class="lead" style="color:#e4d0b8">بن مختص ١٠٠٪ أرابيكا، متحمص على دفعات صغيرة في إسكندرية.<br>رحلة في كل فنجان.</p>
- <div class="row"><a class="btn peach" href="#coffees">اطلب البن دلوقتي</a><a class="btn ghost" href="#wholesale">طلبات الجملة</a></div></div>
- <div class="bagw"><img src="${ROOT}img/bag-back.jpg" alt="ظهر عبوة مستر رائد: أكتر من مجرد قهوة" fetchpriority="high"></div></div></section>
- <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18c240 30 480 30 720 10s480-24 720 4v38H0z" fill="#A34627"/><path d="M0 40c260 22 520 20 760 4s460-10 680 10v16H0z" fill="#DFAF8C"/><path d="M0 58c260 10 520 8 760-2s460-4 680 8v6H0z" fill="#F2E2C9"/></svg>
- <section class="wrap paths" aria-label="اختار حسب طريقة التحضير">${[['espresso','إسبريسو','للماكينة ومشروبات الحليب'],['filter','V60 وفلتر','فنجان أنضف ونكهات أوضح'],['turkish','تركي مختص','وش كثيف وطعم متوازن']].map(x=>`<a class="path" href="#shop-${x[0]}"><b>${x[1]}</b><span class="small mut">${x[2]}</span></a>`).join('')}</section>
+ return `<section class="hero2 contour"><img class="leaf l" src="${ROOT}img/d/leaf-l.jpg" alt=""><div class="wrap in">
+ <div><h1>كل رائد بدأ<br>من مكان ما.</h1><span class="rl"></span><p>من اختيار المحصول إلى التحميص، نصنع لكل كوب رحلة خاصة.</p>
+ <div class="row" style="justify-content:inherit"><a class="btn white" href="#collection">اكتشف محاصيلنا <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div></div>
+ <div class="bagsw"><img class="bags" src="${ROOT}img/d/hero-bags.jpg" alt="عبوتين مستر رائد: الوش والضهر" fetchpriority="high"></div>
+ <div class="latw"><p class="mtc">MORE<br>THAN<br>COFFEE</p><span class="rl"></span><p class="eps">Every Pioneer<br>Starts Somewhere.</p></div></div></section>
+ <svg class="hwaves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c200-30 420 26 700 8s520-40 740-6v48H0z" fill="#A34627"/><path d="M0 50c240-26 470 22 740 6s480-26 700 2v22H0z" fill="#DFAF8C"/><path d="M0 66c260-14 520 12 760 2s460-10 680 4v8H0z" fill="#F2E2C9"/></svg>
+ <section class="wrap"><div class="feat2"><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8h20v18H2zM22 14h9l6 7v5H22z"/><circle cx="9" cy="28" r="3"/><circle cx="31" cy="28" r="3"/></svg><div><b>شحن لجميع أنحاء مصر</b><span>Nationwide Shipping</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 14h24v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M12 14V9h16v5M20 4v5M14 22h12"/><circle cx="20" cy="22" r="4"/></svg><div><b>محمصة خاصة بنا</b><span>In-House Roastery</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 6h20l6 9-16 19L4 15z"/><path d="M4 15h32M15 6l5 28 5-28"/></svg><div><b>جودة قهوة مختصة</b><span>Specialty Quality</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 34C12 24 10 12 20 4c10 8 8 20 0 30z"/><path d="M20 34V12M20 34C14 30 6 28 4 20c8-2 14 4 16 14zM20 34c6-4 14-6 16-14-8-2-14 4-16 14z"/></svg><div><b>محاصيل مختارة بعناية</b><span>Carefully Selected Origins</span></div></div></div></section>
+ <section class="wrap" id="collection" style="padding-top:clamp(30px,4vw,50px)"><div class="ttl"><h2>محاصيلنا المميزة</h2><p class="en">OUR COFFEE COLLECTION</p></div><div class="coll"><a class="cc" href="${ROOT}products/colombia-tamara/"><div class="tx"><b>كولومبيا</b><span class="s">تمارا</span><span class="e">Colombia<br>Tamara</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c1.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/costa-rica/"><div class="tx"><b>كوستاريكا</b><span class="s">وست فالي</span><span class="e">Costa Rica<br>West Valley</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c2.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/brazil-sertao/"><div class="tx"><b>البرازيل</b><span class="s">مزرعة سيرتاو</span><span class="e">Brazil<br>Sertão Farm</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c3.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/colombia-anders/"><div class="tx"><b>كولومبيا</b><span class="s">أندرس رودريجيز</span><span class="e">Colombia<br>Anders Rodriguez</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c4.jpg" alt="" loading="lazy"></a></div></section>
+ <section class="roast" id="roastery"><img class="leaf r" src="${ROOT}img/d/leaf-r.jpg" alt=""><div class="wrap in">
+ <img class="lg" src="${ROOT}img/logo-light.png" alt="مستر رائد"><span class="vr"></span>
+ <div><h2>رحلة من حبة إلى كوب.</h2><p>محمصتنا في الإسكندرية، حيث نختار ونحمص أفضل المحاصيل على دفعات صغيرة، لنقدم قهوة بجودة ثابتة وهوية واضحة.</p><a class="btn white" href="#story">اكتشف قصتنا <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+ <img class="ph" src="${ROOT}img/d/roast.jpg" alt="بن بيخرج من ماكينة التحميص" loading="lazy"></div></section>
  <section class="band" id="coffees"><div class="wrap"><h2>اختار البن بتاعك</h2>${UL}<p class="mut">اختار البن واختار الطحنة اللي تناسب أداتك.</p>
  <div class="cats" id="hcats">${HCATS.map(c=>`<button data-hcat="${c[0]}" class="${homeCat===c[0]?'on':''}">${c[1]}</button>`).join('')}</div>
  <div class="grid" id="hlist">${homeList()}</div>
@@ -505,7 +582,7 @@ let qty=1,lastOrder=null;
 function route(){
  const h=(location.hash||('#'+(document.documentElement.dataset.start||'home'))).slice(1);let html,after;
  if(h==='home'||h==='')html=home();
- else if(h==='coffees'||h==='quiz'){html=home();after=()=>setTimeout(()=>document.getElementById(h)?.scrollIntoView(),0)}
+ else if(['coffees','quiz','collection','roastery'].includes(h)){html=home();after=()=>setTimeout(()=>document.getElementById(h)?.scrollIntoView(),0)}
  else if(h==='search'){html=shop('all');after=()=>{renderList();$('#q').focus()}}
  else if(h==='shop'||h.startsWith('shop-')){html=shop(h.startsWith('shop-')?h.slice(5):'all');after=renderList}
  else if(h.startsWith('product-')){qty=1;html=product(h.slice(8));after=()=>{initProduct();const p=byId(h.slice(8));if(p){document.title=p.n+' | مستر رائد';track('view_item',{items:[{id:p.id,qty:1}]})}}}
@@ -518,13 +595,14 @@ function route(){
  else if(h==='branches')html=branches();else if(h==='contact')html=contact();else if(h==='faq')html=faq();
  else if(POL[h])html=policy(h);else html=notFound();
  view.innerHTML=html;document.body.classList.toggle('has-bar',h.startsWith('product-'));after&&after();
- const top=h.startsWith('product')?'shop':h.split('-')[0];$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===top?'on':''}">${n[1]}</a>`).join('');$('#nav').classList.remove('open');
- if(!['coffees','quiz'].includes(h))window.scrollTo(0,0);
+ $('#nav').classList.remove('open');document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
+ if(!['coffees','quiz','collection','roastery'].includes(h))window.scrollTo(0,0);
 }
 
 /* ====== الأحداث ====== */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me"]');if(a)track(a.dataset.waOrder?'whatsapp_order':'whatsapp_click',a.dataset.waOrder&&lastOrder?{value:lastOrder.total,items:lastOrder.items}:{})},true);
 document.addEventListener('click',e=>{
+ if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));
  const ln=e.target.closest('a[href^="#"]');if(ln&&ROOT&&!ln.getAttribute('href').startsWith('#product')){e.preventDefault();location.href=ROOT+ln.getAttribute('href');return}
  const t=e.target.closest('button,[data-fav]');if(!t)return;
  if(t.dataset.buy)return $('#add').click();
@@ -533,6 +611,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.qm||t.dataset.qt){if(t.dataset.qm)QZ.m=t.dataset.qm;else QZ.t=t.dataset.qt;t.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b===t));return $('#qres').innerHTML=quizRes()}
  if(t.dataset.g){gSel=t.dataset.g;document.querySelectorAll('.gchips button').forEach(b=>b.classList.toggle('on',b===t));return initProduct()}
  if(t.dataset.img){$('#mainImg').src=t.dataset.img;document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.classList.contains('ddb')){const d=t.parentElement,o=!d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',o);t.setAttribute('aria-expanded',o);return}
  if(t.id==='menuBtn')return $('#nav').classList.toggle('open');
  if(t.id==='fBtn')return $('#filters').classList.toggle('open');
  if(t.dataset.cat){F.cat=t.dataset.cat;history.replaceState(null,'',F.cat==='all'?'#shop':'#shop-'+F.cat);document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b===t));return renderList()}
@@ -563,7 +642,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cg){const i=cart[+t.dataset.cg];i.grind=t.value;const d=cart.findIndex((x,k)=>k!==+t.dataset.cg&&x.id===i.id&&x.grind===i.grind&&x.note===i.note);if(d>-1){cart[d].qty+=i.qty;cart.splice(+t.dataset.cg,1);saveCart();route()}else saveCart()}});
 window.addEventListener('hashchange',route);
-saveCart();route();loadTags();
+initChrome();saveCart();route();loadTags();
 }
 </script>
 </body>
