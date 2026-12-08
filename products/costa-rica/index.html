@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.mrraedcoffee.com/products/costa-rica/">
 <link rel="alternate" hreflang="ar-EG" href="https://www.mrraedcoffee.com/products/costa-rica/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "كوستاريكا — ويست فالي", "alternateName": "Costa Rica — West Valley", "image": ["https://www.mrraedcoffee.com/img/p/costa-rica.jpg"], "description": "محصول مفرد من ويست فالي، حلاوة الكرز والعسل مع لمسات زهرية.", "sku": "costa-rica", "brand": {"@type": "Brand", "name": "مستر رائد"}, "offers": {"@type": "Offer", "url": "https://www.mrraedcoffee.com/products/costa-rica/", "priceCurrency": "EGP", "price": "650", "availability": "https://schema.org/InStock", "seller": {"@id": "https://www.mrraedcoffee.com/#store"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "كوستاريكا — ويست فالي", "alternateName": "Costa Rica — West Valley", "image": ["https://www.mrraedcoffee.com/img/p/costa-rica.jpg"], "description": "محصول مفرد من ويست فالي، حلاوة الكرز والعسل مع لمسات زهرية.", "sku": "costa-rica", "brand": {"@type": "Brand", "name": "مستر رائد"}, "offers": {"@type": "Offer", "url": "https://www.mrraedcoffee.com/products/costa-rica/", "priceCurrency": "EGP", "price": "650", "availability": "https://schema.org/OutOfStock", "seller": {"@id": "https://www.mrraedcoffee.com/#store"}}}</script>
 <link rel="icon" href="../../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -334,6 +334,7 @@ nav.main{display:none}
  .dg{grid-template-columns:1fr;text-align:center;padding:26px 18px;margin-inline:14px;width:auto}.dt p{margin-inline:auto}.dcode{justify-content:center}.dm{order:-1}.dleaf{height:130px;left:-40px;bottom:-40px}
  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fd{padding:20px 14px 24px}}
 @media(max-width:900px){.wa{width:46px;height:46px;bottom:14px;left:12px;opacity:.92}.wa svg{width:24px;height:24px}}
+.badge.oos{background:#6b5a52;color:#fff}.card:has(.oos) .im img{filter:grayscale(.55) opacity(.85)}.oosnote{display:inline-block;margin:4px 0 10px;padding:8px 14px;border-radius:10px;background:#efe3d6;color:#5a3d33;font-weight:600}
 /* السلايدر */
 .slider{position:relative;background:#3a1a0c}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.track::-webkit-scrollbar{display:none}
@@ -440,7 +441,7 @@ const P=[
  d:'محصول V60 بإيحاءات العنب والتوت والفراولة، فنجان فاكهي منعش لمحبي الفلتر.',pro:'معالجة طبيعية لاهوائية تعطي حلاوة فاكهية واضحة وحموضة حمضيات. جرّب نسبة ١:١٦٫٧ على V60 ومياه ٩٢–٩٤°.'},
 {id:'colombia-passion',n:'كولومبيا — باشن فروت',en:'Colombia — Infused Passion Fruit',cat:['filter','limited'],price:500,w:'100 جم',coffee:1,origin:'كولومبيا',region:'',farm:'',variety:'',alt:'',process:'مغسولة / منكّهة',roast:'فاتح',notes:['باشن فروت','زهور','ملمس ناعم'],use:['V60'],acid:'عالية',body:'خفيف',stock:1,st:'passion',ill:'passion',isNew:1,
  d:'باشن فروت ولمسة زهرية بملمس ناعم، فنجان استوائي مختلف للتحضير بالفلتر.',pro:'محصول مغسول ومنكّه بالباشن فروت، محموص فاتح للحفاظ على الإيحاءات الاستوائية والزهرية.'},
-{id:'costa-rica',n:'كوستاريكا — ويست فالي',en:'Costa Rica — West Valley',cat:['filter'],price:650,w:'250 جم',coffee:1,origin:'كوستاريكا',region:'ويست فالي',farm:'عائلة أغيليرا',variety:'',alt:'',process:'طبيعية',roast:'فاتح إلى متوسط',notes:['كرز','عسل','لمسات زهرية'],use:['V60','إسبريسو'],acid:'متوسطة',body:'متوسط',stock:1,st:'costa',
+{id:'costa-rica',n:'كوستاريكا — ويست فالي',en:'Costa Rica — West Valley',cat:['filter'],price:650,w:'250 جم',coffee:1,origin:'كوستاريكا',region:'ويست فالي',farm:'عائلة أغيليرا',variety:'',alt:'',process:'طبيعية',roast:'فاتح إلى متوسط',notes:['كرز','عسل','لمسات زهرية'],use:['V60','إسبريسو'],acid:'متوسطة',body:'متوسط',stock:0,st:'costa',
  d:'محصول مفرد من ويست فالي، حلاوة الكرز والعسل مع لمسات زهرية.',pro:'من عائلة أغيليرا بمعالجة طبيعية. يعطي فنجان فلتر حلو ونظيف وإسبريسو فاكهي.'},
 {id:'matcha',n:'ماتشا بودر',en:'Matcha Powder',cat:['extras'],price:245,w:'100 جم',coffee:0,use:['مشروبات الحليب'],stock:1,pack:1,ill:'matcha',gal:['img/p/matcha.jpg','img/matcha-back.jpg','img/ill-matcha.jpg'],notes:['شاي أخضر ياباني','طاقة طبيعية','ساخن أو مثلج'],
  d:'استمتع بالمذاق الأصيل للشاي الأخضر الياباني، مع طاقة طبيعية وتركيز أفضل في كل كوب. مثالية لماتشا لاتيه ساخن أو مثلج.',pro:'',
@@ -537,7 +538,7 @@ const ULL=UL.replace('#381F1A','#F2E2C9');
 const defGrind=p=>(p.use||[]).includes('تركي')?'turkish':(p.use||[]).includes('V60')?'v60':'espresso';
 function card(p){
  const f=favs.includes(p.id);
- return `<article class="card"><a class="im" href="${purl(p)}">${pimg(p)}${p.isNew?'<span class="badge">جديد</span>':p.best?'<span class="badge">الأكثر طلبًا</span>':''}</a><div class="bd">
+ return `<article class="card"><a class="im" href="${purl(p)}">${pimg(p)}${!p.stock?'<span class="badge oos">غير متوفر حاليًا</span>':p.isNew?'<span class="badge">جديد</span>':p.best?'<span class="badge">الأكثر طلبًا</span>':''}</a><div class="bd">
  <span class="kind">${KIND(p)}</span>
  <h3><a href="${purl(p)}" style="text-decoration:none">${esc(p.n)}</a></h3>
  ${p.notes&&p.notes.length?`<div class="chips">${p.notes.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`:`<div class="small mut">${esc(p.d)}</div>`}
@@ -602,7 +603,7 @@ function product(id){
  <div>${G.length?`<div class="main"><img id="mainImg" src="${G[0]}" alt="${esc(p.n)}">${p.isNew?'<span class="badge" style="top:22px;inset-inline-start:22px">جديد</span>':''}</div><div class="thumbs">${G.slice(0,4).map((s,i)=>`<button data-img="${s}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:`<div class="main" style="aspect-ratio:4/3">${pimg(p)}</div>`}</div>
  <div><p class="eye">${eye}</p><h1 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:6px">${esc(p.n)}</h1><p class="mut" style="font-size:17px">${esc(p.d)}</p>
  ${p.notes&&p.notes.length?`<div class="chips" style="margin-bottom:12px">${p.notes.map(n=>`<span class="chip" style="font-size:14px;padding:4px 14px;background:#fff;border:1px solid var(--line)">${esc(n)}</span>`).join('')}</div>`:''}
- <p class="price" style="font-size:34px;margin:6px 0">${egp(p.price)} <span class="small mut" style="font:500 15px 'IBM Plex Sans Arabic'">/ ${esc(p.w)}</span></p>${p.coffee?`<div class="facts">${[['الأصل',p.origin],['المعالجة',p.process],['التحميص',p.roast],['الأنسب لـ',SUIT(p)],['الوزن',p.w]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('')}</div>`:''}
+ <p class="price" style="font-size:34px;margin:6px 0">${egp(p.price)} <span class="small mut" style="font:500 15px 'IBM Plex Sans Arabic'">/ ${esc(p.w)}</span></p>${p.stock?'':'<p class="oosnote">غير متوفر حاليًا، ونقدر نبلغك على واتساب أول ما يرجع.</p>'}${p.coffee?`<div class="facts">${[['الأصل',p.origin],['المعالجة',p.process],['التحميص',p.roast],['الأنسب لـ',SUIT(p)],['الوزن',p.w]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('')}</div>`:''}
  ${p.coffee?`<b>الطحنة</b><div class="gchips" style="margin:8px 0 10px">${METHODS.map(m=>`<button data-g="${m[0]}" class="${m[0]===gSel?'on':''}">${m[0]==='beans'?'حبوب كاملة':m[1]}</button>`).join('')}</div>
  <p class="note">الطحنة بتعتمد على الأداة اللي بتستخدمها. لو أداتك مختلفة اكتبها في الملاحظات.</p>
  <label for="pn">ملاحظات على الطحن (اختياري)</label><input id="pn" placeholder="مثال: ماكينة منزلية صغيرة، أو إضافة حبهان">`:`<div class="boxes" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>العبوة</span><b>${esc(p.w)}</b></div><div><span>الاستخدام</span><b>${p.tool?'أدوات التحضير':'مشروبات منزلية'}</b></div></div>`}
