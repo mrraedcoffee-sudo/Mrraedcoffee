@@ -774,7 +774,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cg){const i=cart[+t.dataset.cg];i.grind=t.value;const d=cart.findIndex((x,k)=>k!==+t.dataset.cg&&x.id===i.id&&x.grind===i.grind&&x.note===i.note);if(d>-1){cart[d].qty+=i.qty;cart.splice(+t.dataset.cg,1);saveCart();route()}else saveCart()}});
 window.addEventListener('hashchange',route);
-initChrome();saveCart();route();loadTags();
+initChrome();saveCart();loadTags();route();
 }
 </script>
 </body>
