@@ -424,7 +424,7 @@ const WA='201090041204';
 /* ====== الإعدادات — تُعدّل من هنا ====== */
 const SITE='https://www.mrraedcoffee.com/';
 const GA4_ID='';      // معرّف جوجل أناليتكس بعد الاعتماد
-const PIXEL_ID='1864948584778947'; // بكسل ميتا: MR RAED Roastery
+const PIXEL_ID='1864948584778947'; const ORDER_HOOK='https://formsubmit.co/ajax/mrraed.roastery@gmail.com'; // نسخة من كل طلب على إيميل المحمصة // بكسل ميتا: MR RAED Roastery
 const ROOT=document.documentElement.dataset.root||'';
 const purl=p=>ROOT+'products/'+p.id+'/';
 const pimgSrc=p=>ROOT+'img/p/'+p.id+'.jpg';
@@ -494,7 +494,7 @@ function track(ev,d={}){const items=(d.items||[]).map(i=>{const p=byId(i.id)||i;
  const val=d.value??items.reduce((a,i)=>a+i.price*i.quantity,0);
  try{(window.dataLayer=window.dataLayer||[]).push({event:ev,value:val,currency:'EGP',items})}catch(e){}
  try{if(window.gtag)gtag('event',ev,{value:val,currency:'EGP',items})}catch(e){}
- const fb={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',whatsapp_order:'Purchase',whatsapp_click:'Contact'}[ev];
+ const fb={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',whatsapp_order:'Purchase',whatsapp_click:'Contact',generate_lead:'Lead'}[ev];
  try{if(window.fbq){fb?fbq('track',fb,{value:val,currency:'EGP',content_ids:items.map(i=>i.item_id),content_type:'product'}):fbq('trackCustom',ev,{value:val,currency:'EGP'})}}catch(e){}}
 let slT=null;
 function initV60(){const vs=[...document.querySelectorAll('video.lv')];if(!vs.length)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){vs.forEach(v=>v.controls=true);return}
@@ -675,7 +675,7 @@ function checkout(){
  <div class="sum" id="cosum"></div></div></section>`;
 }
 function coSum(){const g=$('#cg')?.value,t=totals(g);const si=$('#shipinfo');if(si)si.innerHTML=g?`الشحن لـ${esc(g)}: <b>${t.ship?egp(t.ship):'مجاني'}</b> · التوصيل خلال ${ETA(g)}`:'';$('#cosum').innerHTML=`<h3>طلبك</h3>${cart.map(i=>{const p=byId(i.id);return p?`<div class="r small"><span>${esc(p.n)} × ${ar(i.qty)}</span><b>${egp(p.price*i.qty)}</b></div>`:''}).join('')}<hr style="border:0;border-top:1px solid var(--line)"><div class="r"><span>المجموع</span><b>${egp(t.sub)}</b></div>${t.disc?`<div class="r ok"><span>الخصم</span><b>− ${egp(t.disc)}</b></div>`:''}<div class="r"><span>الشحن ${g?'('+esc(g)+')':''}</span><b>${g?(t.ship?egp(t.ship):'مجاني'):'اختار المحافظة'}</b></div>${g?`<div class="r small mut"><span>مدة التوصيل</span><span>${ETA(g)}</span></div>`:''}<div class="r" style="font-size:20px"><span>الإجمالي</span><b>${egp(t.total)}</b></div>${t.sub-t.disc<FREE_SHIP?`<p class="small mut">فاضلك ${egp(FREE_SHIP-(t.sub-t.disc))} بعد الخصم وتاخد شحن مجاني</p>`:''}`}
-function done(o){return `<section class="band"><div class="wrap form" style="margin:auto;text-align:center"><h1>خطوة أخيرة: ابعت الرسالة</h1><p>رقم طلبك <b dir="ltr">${esc(o.no)}</b> — الإجمالي <b>${egp(o.total)}</b>.</p><p class="mut">رسالة الطلب جاهزة بالمنتجات والطحنة والشحن والإجمالي. طلبك بيتأكد بعد ما تبعتها ويرد عليك فريقنا.</p><a class="btn gold" data-wa-order="1" href="${wa(o.msg)}" style="width:100%">كمّل طلبك على واتساب</a><details style="text-align:start;margin-top:14px"><summary>شوف نص الرسالة</summary><pre style="white-space:pre-wrap;font:14px 'IBM Plex Sans Arabic',Arial;background:var(--card);padding:12px;border-radius:12px">${esc(o.msg)}</pre></details><p class="small mut" style="margin-top:14px">لو الزر ما اشتغلش ابعت رقم الطلب على <span dir="ltr">01090041204</span></p><a href="#account">متابعة طلباتي</a></div></section>`}
+function done(o){return `<section class="band"><div class="wrap form" style="margin:auto;text-align:center"><h1>طلبك وصلنا ✓</h1><p>رقم طلبك <b dir="ltr">${esc(o.no)}</b> — الإجمالي <b>${egp(o.total)}</b>.</p><p class="mut">فريقنا هيكلمك على رقمك قريب عشان يأكد الطلب ومعاد التوصيل. ولو حابب تأكد أسرع، ابعتلنا رسالة الطلب الجاهزة على واتساب.</p><a class="btn gold" data-wa-order="1" href="${wa(o.msg)}" style="width:100%">كمّل طلبك على واتساب</a><details style="text-align:start;margin-top:14px"><summary>شوف نص الرسالة</summary><pre style="white-space:pre-wrap;font:14px 'IBM Plex Sans Arabic',Arial;background:var(--card);padding:12px;border-radius:12px">${esc(o.msg)}</pre></details><p class="small mut" style="margin-top:14px">لو الزر ما اشتغلش ابعت رقم الطلب على <span dir="ltr">01090041204</span></p><a href="#account">متابعة طلباتي</a></div></section>`}
 function account(){
  const fp=P.filter(p=>favs.includes(p.id));
  return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(28px,4vw,40px)">طلباتي ومفضلتي على الجهاز</h1><p class="small mut">البيانات دي محفوظة على الجهاز ده بس، ومش بتتنقل لجهاز تاني.</p>
@@ -766,7 +766,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
   const pay={cod:'الدفع عند الاستلام',online:'دفع إلكتروني (محتاج رابط دفع من الفريق)',instapay:'تحويل إنستا باي'}[v('cpay')];
   const lines=cart.map(i=>{const p=byId(i.id),m=METHODS.find(m=>m[0]===i.grind);return `• ${p.n} — ${p.w} × ${i.qty} = ${p.price*i.qty} ج.م${p.coffee?' | الطحنة: '+(m?m[1]:'حبوب كاملة'):''}${i.note?' | ملاحظة: '+i.note:''}`});
   const msg=`طلب جديد من الموقع — ${no}\n\n${lines.join('\n')}\n\nالمجموع: ${t.sub} ج.م${t.disc?'\nالخصم ('+coupon+'): -'+t.disc+' ج.م':''}\nالشحن (${v('cg')}، ${ETA(v('cg'))}): ${t.ship?t.ship+' ج.م':'مجاني'}\nالإجمالي: ${t.total} ج.م\nالدفع: ${pay}\n\nالاسم: ${v('cn')}\nالموبايل: ${v('cph')}\nالعنوان: ${v('cg')} — ${v('cc')} — ${v('ca')}${v('cnote')?'\nملاحظات: '+v('cnote'):''}`;
-  lastOrder={no,status:'بانتظار تأكيد الفريق',total:t.total,msg,date:d.toLocaleDateString('ar-EG'),items:cart.map(i=>({...i}))};orders.unshift(lastOrder);orders=orders.slice(0,20);LS.set('orders',orders);cart=[];coupon=null;saveCart();location.hash='done'}
+  try{fetch(ORDER_HOOK,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'طلب جديد من الموقع '+no,_template:'box',_captcha:'false','رقم الطلب':no,'الاسم':v('cn'),'الموبايل':v('cph'),'العنوان':v('cg')+' — '+v('cc')+' — '+v('ca'),'الإجمالي':t.total+' ج.م','الدفع':pay,'تفاصيل الطلب':msg})}).catch(()=>{})}catch(e){} track('generate_lead',{value:t.total,items:cart}); lastOrder={no,status:'بانتظار تأكيد الفريق',total:t.total,msg,date:d.toLocaleDateString('ar-EG'),items:cart.map(i=>({...i}))};orders.unshift(lastOrder);orders=orders.slice(0,20);LS.set('orders',orders);cart=[];coupon=null;saveCart();location.hash='done'}
  else if(f.id==='wf'){if(['wn','wb','wc','wp','wt'].some(id=>!v(id)))return $('#werr').textContent='من فضلك أكمل الحقول المطلوبة (*)';if(!phoneOk(v('wp')))return $('#werr').textContent='رقم الهاتف غير صحيح';$('#werr').textContent='';
   const msg=`طلب جملة من الموقع\nالاسم: ${v('wn')}\nالنشاط: ${v('wb')} (${v('wt')})\nالمدينة: ${v('wc')}\nالهاتف: ${v('wp')}\nالاستهلاك الشهري: ${v('wm')}\nالمنتجات: ${v('wr')||'—'}\nملاحظات: ${v('wx')||'—'}`;
   $('#wdone').innerHTML=`<p class="ok" style="margin-top:12px">البيانات جاهزة. اضغط لإرسالها:</p><a class="btn gold" style="width:100%" href="${wa(msg)}">فتح واتساب وإرسال الطلب</a>`}
