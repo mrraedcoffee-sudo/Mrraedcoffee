@@ -424,7 +424,8 @@ const WA='201090041204';
 /* ====== الإعدادات — تُعدّل من هنا ====== */
 const SITE='https://www.mrraedcoffee.com/';
 const GA4_ID='';      // معرّف جوجل أناليتكس بعد الاعتماد
-const PIXEL_ID='1864948584778947'; const ORDER_DB='https://ckgtsqgxpwgbirgbbwli.supabase.co/rest/v1/web_orders',ORDER_KEY='sb_publishable_HwlIs7Hpr4pVhy9BLCr7Gw_qOzvvaH7'; // تسجيل كل طلب قبل خطوة الواتساب (إضافة فقط) // بكسل ميتا: MR RAED Roastery
+const PIXEL_ID='1864948584778947'; // بكسل ميتا: MR RAED Roastery
+const ERP={on:false,api:'https://mqslawpbmvwtvgaakgmd.supabase.co/functions/v1',siteKey:'0x4AAAAAAG-Zg3a_J8Nh9YVq'}; // ربط الطلبات بنظام ERP: بيتفعّل (on:true) يوم الإطلاق P5 بموافقة المالك فقط
 const ROOT=document.documentElement.dataset.root||'';
 const purl=p=>ROOT+'products/'+p.id+'/';
 const pimgSrc=p=>ROOT+'img/p/'+p.id+'.jpg';
@@ -449,17 +450,17 @@ const P=[
 {id:'frappe',n:'فرابتشي بودر',en:'Frappucci Powder',cat:['extras'],price:180,w:'250 جم',coffee:0,use:['مشروبات الحليب'],stock:1,pack:1,ill:'frappe',gal:['img/p/frappe.jpg','img/frappe-back.jpg','img/ill-frappe.jpg'],notes:['تحضير سريع','نكهة غنية','قوام كريمي'],
  d:'تحضير سريع، نكهة غنية، وقوام كريمي سلس يمنحك تجربة قهوة باردة مميزة في البيت.',pro:'',
  rec:[['فرابتشي',['أضف ٣ ملاعق كبيرة من بودرة الفرابتشي إلى ١٠٠ مل حليب بارد.','أضف ١٠٠ جرام تلج وامزج في الخلاط لحد ما القوام يبقى كريمي.','اسكب في كوب واستمتع بأفضل مشروب فرابتشي.']],['فرابتشي بالشوكولاتة أو الفانيليا',['اتبع نفس الخطوات.','أضف صوص الشوكولاتة أو الفانيليا حسب الرغبة.']]]},
-{id:'french-press',n:'فرنش بريس',en:'French Press',cat:['tools'],price:900,w:'قطعة',coffee:0,stock:1,c:'#3d3d3d',tool:1,d:'فرنش بريس لتحضير قهوة بقوام غني في البيت.'},
-{id:'french-press-350',n:'فرنش بريس ٣٥٠ مل',en:'French Press 350 ml',cat:['tools'],price:400,w:'قطعة',coffee:0,stock:1,c:'#555',tool:1,d:'مقاس مناسب لفنجان أو فنجانين.'},
-{id:'moka',n:'موكا بوت',en:'Moka Pot',cat:['tools'],price:533,w:'قطعة',coffee:0,stock:1,c:'#6d6d6d',tool:1,d:'قهوة مركّزة على البوتاجاز بطعم قريب من الإسبريسو.'},
-{id:'kanaka-1',n:'كنكة قهوة — فردي',en:'Coffee Pot — Single',cat:['tools'],price:200,w:'قطعة',coffee:0,stock:1,c:'#9a6b2f',tool:1,d:'كنكة لتحضير فنجان تركي واحد.'},
-{id:'kanaka-2',n:'كنكة قهوة — مزدوج',en:'Coffee Pot — Double',cat:['tools'],price:230,w:'قطعة',coffee:0,stock:1,c:'#9a6b2f',tool:1,d:'كنكة لفنجانين تركي.'},
-{id:'cup-50',n:'فنجان سيراميك ٥٠ مل',en:'Ceramic Cup 50 ml',cat:['tools'],price:350,w:'قطعة',coffee:0,stock:1,c:'#c9a15a',tool:1,d:'فنجان إسبريسو أو تركي.'},
-{id:'cup-110',n:'فنجان سيراميك ١١٠ مل',en:'Ceramic Cup 110 ml',cat:['tools'],price:420,w:'قطعة',coffee:0,stock:1,c:'#c9a15a',tool:1,d:'مقاس الكورتادو والفلات وايت الصغير.'},
-{id:'cup-240',n:'كوب سيراميك ٢٤٠ مل',en:'Ceramic Cup 240 ml',cat:['tools'],price:490,w:'قطعة',coffee:0,stock:1,c:'#c9a15a',tool:1,d:'مقاس الكابتشينو واللاتيه.'},
-{id:'mug-black',n:'مج أسود',en:'Black Mug',cat:['tools'],price:600,w:'قطعة',coffee:0,stock:1,c:'#222',tool:1,d:'مج مستر رائد الأسود.'},
-{id:'descaler-s',n:'منظف ترسبات الماكينة — صغير',en:'Descaler Small',cat:['tools'],price:90,w:'العبوة',coffee:0,stock:1,c:'#4f7d95',tool:1,d:'لإزالة الترسبات من ماكينات القهوة المنزلية.'},
-{id:'descaler-l',n:'منظف ترسبات الماكينة — كبير',en:'Descaler Large',cat:['tools'],price:177,w:'العبوة',coffee:0,stock:1,c:'#4f7d95',tool:1,d:'عبوة أكبر للاستخدام المتكرر.'},
+{id:'french-press',n:'فرنش بريس',en:'French Press',cat:['tools'],price:900,w:'قطعة',coffee:0,stock:0,c:'#3d3d3d',tool:1,d:'فرنش بريس لتحضير قهوة بقوام غني في البيت.'},
+{id:'french-press-350',n:'فرنش بريس ٣٥٠ مل',en:'French Press 350 ml',cat:['tools'],price:400,w:'قطعة',coffee:0,stock:0,c:'#555',tool:1,d:'مقاس مناسب لفنجان أو فنجانين.'},
+{id:'moka',n:'موكا بوت',en:'Moka Pot',cat:['tools'],price:533,w:'قطعة',coffee:0,stock:0,c:'#6d6d6d',tool:1,d:'قهوة مركّزة على البوتاجاز بطعم قريب من الإسبريسو.'},
+{id:'kanaka-1',n:'كنكة قهوة — فردي',en:'Coffee Pot — Single',cat:['tools'],price:200,w:'قطعة',coffee:0,stock:0,c:'#9a6b2f',tool:1,d:'كنكة لتحضير فنجان تركي واحد.'},
+{id:'kanaka-2',n:'كنكة قهوة — مزدوج',en:'Coffee Pot — Double',cat:['tools'],price:230,w:'قطعة',coffee:0,stock:0,c:'#9a6b2f',tool:1,d:'كنكة لفنجانين تركي.'},
+{id:'cup-50',n:'فنجان سيراميك ٥٠ مل',en:'Ceramic Cup 50 ml',cat:['tools'],price:350,w:'قطعة',coffee:0,stock:0,c:'#c9a15a',tool:1,d:'فنجان إسبريسو أو تركي.'},
+{id:'cup-110',n:'فنجان سيراميك ١١٠ مل',en:'Ceramic Cup 110 ml',cat:['tools'],price:420,w:'قطعة',coffee:0,stock:0,c:'#c9a15a',tool:1,d:'مقاس الكورتادو والفلات وايت الصغير.'},
+{id:'cup-240',n:'كوب سيراميك ٢٤٠ مل',en:'Ceramic Cup 240 ml',cat:['tools'],price:490,w:'قطعة',coffee:0,stock:0,c:'#c9a15a',tool:1,d:'مقاس الكابتشينو واللاتيه.'},
+{id:'mug-black',n:'مج أسود',en:'Black Mug',cat:['tools'],price:600,w:'قطعة',coffee:0,stock:0,c:'#222',tool:1,d:'مج مستر رائد الأسود.'},
+{id:'descaler-s',n:'منظف ترسبات الماكينة — صغير',en:'Descaler Small',cat:['tools'],price:90,w:'العبوة',coffee:0,stock:0,c:'#4f7d95',tool:1,d:'لإزالة الترسبات من ماكينات القهوة المنزلية.'},
+{id:'descaler-l',n:'منظف ترسبات الماكينة — كبير',en:'Descaler Large',cat:['tools'],price:177,w:'العبوة',coffee:0,stock:0,c:'#4f7d95',tool:1,d:'عبوة أكبر للاستخدام المتكرر.'},
 {id:'gift-box',n:'صندوق الهدايا',en:'Gift Box',cat:['bundles'],price:150,w:'قطعة',coffee:0,stock:1,c:'#C9A15A',tool:1,d:'صندوق هدية أنيق تضيف له عبواتك وأدواتك المفضلة.'}
 ];
 const METHODS=[['turkish','تركي','ناعم جدًا (بودرة)'],['beans','حبوب كاملة','بدون طحن'],['espresso','إسبريسو','ناعم'],['v60','فلتر V60','متوسط']];
@@ -672,11 +673,11 @@ function checkout(){
  <p class="small" id="shipinfo" style="margin:6px 0 0"></p>${f('cc','المنطقة / الحي *')}${f('ca','العنوان بالتفصيل *','text','autocomplete="street-address"')}
  <label for="cpay">طريقة الدفع</label><select id="cpay"><option value="cod">الدفع عند الاستلام</option><option value="online">دفع إلكتروني — فريقنا هيبعتلك رابط الدفع</option><option value="instapay">تحويل إنستا باي</option></select>
  <label for="cnote">ملاحظات الطلب</label><textarea id="cnote"></textarea><p class="err" id="coerr"></p>
- <button class="btn" style="width:100%">كمّل طلبك على واتساب</button><p role="note" style="margin-top:10px;padding:12px 14px;border:2px solid #b7791f;background:#fff8e6;color:#5c3d00;border-radius:12px;text-align:start;font-weight:600">⚠️ مهم: الطلب مش بيوصلنا غير لما تبعت رسالة واتساب الجاهزة في الخطوة الجاية. من غير الرسالة الطلب ما بيكتملش.</p></form>
+ <button class="btn" style="width:100%">${ERP.on?'أرسل الطلب':'كمّل طلبك على واتساب'}</button>${ERP.on?'<div id="ts" style="margin:12px 0 0;min-height:65px"></div><p class="small mut" style="margin-top:8px;text-align:center">بإرسال الطلب انت موافق إننا نستخدم بياناتك لتنفيذ الطلب والتواصل معاك بخصوصه.</p>':'<p role="note" style="margin-top:10px;padding:12px 14px;border:2px solid #b7791f;background:#fff8e6;color:#5c3d00;border-radius:12px;text-align:start;font-weight:600">⚠️ مهم: الطلب مش بيوصلنا غير لما تبعت رسالة واتساب الجاهزة في الخطوة الجاية. من غير الرسالة الطلب ما بيكتملش.</p>'}</form>
  <div class="sum" id="cosum"></div></div></section>`;
 }
 function coSum(){const g=$('#cg')?.value,t=totals(g);const si=$('#shipinfo');if(si)si.innerHTML=g?`الشحن لـ${esc(g)}: <b>${t.ship?egp(t.ship):'مجاني'}</b> · التوصيل خلال ${ETA(g)}`:'';$('#cosum').innerHTML=`<h3>طلبك</h3>${cart.map(i=>{const p=byId(i.id);return p?`<div class="r small"><span>${esc(p.n)} × ${ar(i.qty)}</span><b>${egp(p.price*i.qty)}</b></div>`:''}).join('')}<hr style="border:0;border-top:1px solid var(--line)"><div class="r"><span>المجموع</span><b>${egp(t.sub)}</b></div>${t.disc?`<div class="r ok"><span>الخصم</span><b>− ${egp(t.disc)}</b></div>`:''}<div class="r"><span>الشحن ${g?'('+esc(g)+')':''}</span><b>${g?(t.ship?egp(t.ship):'مجاني'):'اختار المحافظة'}</b></div>${g?`<div class="r small mut"><span>مدة التوصيل</span><span>${ETA(g)}</span></div>`:''}<div class="r" style="font-size:20px"><span>الإجمالي</span><b>${egp(t.total)}</b></div>${t.sub-t.disc<FREE_SHIP&&!(g&&!SHIP[g])?`<p class="small mut">فاضلك ${egp(FREE_SHIP-(t.sub-t.disc))} بعد الخصم وتاخد شحن مجاني</p>`:''}`}
-function done(o){return `<section class="band"><div class="wrap form" style="margin:auto;text-align:center"><h1>خطوة أخيرة: ابعت طلبك على واتساب</h1><p>رقم طلبك <b dir="ltr">${esc(o.no)}</b> — الإجمالي <b>${egp(o.total)}</b>.</p><p role="alert" style="margin-top:10px;padding:12px 14px;border:2px solid #b7791f;background:#fff8e6;color:#5c3d00;border-radius:12px;text-align:start;font-weight:600">⚠️ طلبك لسه ما وصلناش. الطلب بيكتمل بس لما تضغط الزر اللي تحت وتبعت رسالة واتساب الجاهزة، وبعدها فريقنا يأكد معاك الطلب ومعاد التوصيل.</p><a class="btn gold" data-wa-order="1" href="${wa(o.msg)}" style="width:100%">كمّل طلبك على واتساب</a><details style="text-align:start;margin-top:14px"><summary>شوف نص الرسالة</summary><pre style="white-space:pre-wrap;font:14px 'IBM Plex Sans Arabic',Arial;background:var(--card);padding:12px;border-radius:12px">${esc(o.msg)}</pre></details><p class="small mut" style="margin-top:14px">لو الزر ما اشتغلش ابعت رقم الطلب على <span dir="ltr">01090041204</span></p><a href="#account">متابعة طلباتي</a></div></section>`}
+function done(o){if(o.ref)return `<section class="band"><div class="wrap form" style="margin:auto;text-align:center"><h1>استلمنا طلبك ✓</h1><p>رقم طلبك <b dir="ltr">${esc(o.no)}</b> — الإجمالي <b>${egp(o.erpTotal??o.total)}</b>.</p><p class="mut">${o.reconfirm?'الإجمالي النهائي مختلف عن المعروض، وفريقنا هيأكده معاك قبل التجهيز. ':''}الطلب قيد المراجعة: فريقنا هيكلمك على رقمك عشان يأكد الطلب ومعاد التوصيل. ولو حابب تتابع أسرع، ابعتلنا الرسالة الجاهزة على واتساب برقم الطلب.</p><a class="btn gold" data-wa-order="1" href="${wa(o.msg)}" style="width:100%">تابع طلبك على واتساب</a><details style="text-align:start;margin-top:14px"><summary>شوف نص الرسالة</summary><pre style="white-space:pre-wrap;font:14px 'IBM Plex Sans Arabic',Arial;background:var(--card);padding:12px;border-radius:12px">${esc(o.msg)}</pre></details><a href="#account">متابعة طلباتي</a></div></section>`;return `<section class="band"><div class="wrap form" style="margin:auto;text-align:center"><h1>خطوة أخيرة: ابعت طلبك على واتساب</h1><p>رقم طلبك <b dir="ltr">${esc(o.no)}</b> — الإجمالي <b>${egp(o.total)}</b>.</p><p role="alert" style="margin-top:10px;padding:12px 14px;border:2px solid #b7791f;background:#fff8e6;color:#5c3d00;border-radius:12px;text-align:start;font-weight:600">⚠️ طلبك لسه ما وصلناش. الطلب بيكتمل بس لما تضغط الزر اللي تحت وتبعت رسالة واتساب الجاهزة، وبعدها فريقنا يأكد معاك الطلب ومعاد التوصيل.</p><a class="btn gold" data-wa-order="1" href="${wa(o.msg)}" style="width:100%">كمّل طلبك على واتساب</a><details style="text-align:start;margin-top:14px"><summary>شوف نص الرسالة</summary><pre style="white-space:pre-wrap;font:14px 'IBM Plex Sans Arabic',Arial;background:var(--card);padding:12px;border-radius:12px">${esc(o.msg)}</pre></details><p class="small mut" style="margin-top:14px">لو الزر ما اشتغلش ابعت رقم الطلب على <span dir="ltr">01090041204</span></p><a href="#account">متابعة طلباتي</a></div></section>`}
 function account(){
  const fp=P.filter(p=>favs.includes(p.id));
  return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(28px,4vw,40px)">طلباتي ومفضلتي على الجهاز</h1><p class="small mut">البيانات دي محفوظة على الجهاز ده بس، ومش بتتنقل لجهاز تاني.</p>
@@ -767,7 +768,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
   const pay={cod:'الدفع عند الاستلام',online:'دفع إلكتروني (محتاج رابط دفع من الفريق)',instapay:'تحويل إنستا باي'}[v('cpay')];
   const lines=cart.map(i=>{const p=byId(i.id),m=METHODS.find(m=>m[0]===i.grind);return `• ${p.n} — ${p.w} × ${i.qty} = ${p.price*i.qty} ج.م${p.coffee?' | الطحنة: '+(m?m[1]:'حبوب كاملة'):''}${i.note?' | ملاحظة: '+i.note:''}`});
   const msg=`طلب جديد من الموقع — ${no}\n\n${lines.join('\n')}\n\nالمجموع: ${t.sub} ج.م${t.disc?'\nالخصم ('+coupon+'): -'+t.disc+' ج.م':''}\nالشحن (${v('cg')}، ${ETA(v('cg'))}): ${t.ship?t.ship+' ج.م':'مجاني'}\nالإجمالي: ${t.total} ج.م\nالدفع: ${pay}\n\nالاسم: ${v('cn')}\nالموبايل: ${v('cph')}\nالعنوان: ${v('cg')} — ${v('cc')} — ${v('ca')}${v('cnote')?'\nملاحظات: '+v('cnote'):''}`;
-  try{fetch(ORDER_DB,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':ORDER_KEY,'Authorization':'Bearer '+ORDER_KEY,'Prefer':'return=minimal'},body:JSON.stringify({order_no:no,customer_name:v('cn').slice(0,120),phone:v('cph').slice(0,30),governorate:v('cg'),area:v('cc').slice(0,120),address:v('ca').slice(0,300),total:t.total,payment:pay,details:msg.slice(0,4000)})}).catch(()=>{})}catch(e){} track('generate_lead',{value:t.total,items:cart}); lastOrder={no,status:'بانتظار تأكيد الفريق',total:t.total,msg,date:d.toLocaleDateString('ar-EG'),items:cart.map(i=>({...i}))};orders.unshift(lastOrder);orders=orders.slice(0,20);LS.set('orders',orders);cart=[];coupon=null;saveCart();location.hash='done'}
+  const erpReq=ERP.on?erpBuild(v,no):null; track('generate_lead',{value:t.total,items:cart}); lastOrder={no,status:'بانتظار تأكيد الفريق',total:t.total,msg,date:d.toLocaleDateString('ar-EG'),items:cart.map(i=>({...i}))};orders.unshift(lastOrder);orders=orders.slice(0,20);LS.set('orders',orders);cart=[];coupon=null;saveCart();erpReq?erpSend(lastOrder,erpReq):location.hash='done'}
  else if(f.id==='wf'){if(['wn','wb','wc','wp','wt'].some(id=>!v(id)))return $('#werr').textContent='من فضلك أكمل الحقول المطلوبة (*)';if(!phoneOk(v('wp')))return $('#werr').textContent='رقم الهاتف غير صحيح';$('#werr').textContent='';
   const msg=`طلب جملة من الموقع\nالاسم: ${v('wn')}\nالنشاط: ${v('wb')} (${v('wt')})\nالمدينة: ${v('wc')}\nالهاتف: ${v('wp')}\nالاستهلاك الشهري: ${v('wm')}\nالمنتجات: ${v('wr')||'—'}\nملاحظات: ${v('wx')||'—'}`;
   $('#wdone').innerHTML=`<p class="ok" style="margin-top:12px">البيانات جاهزة. اضغط لإرسالها:</p><a class="btn gold" style="width:100%" href="${wa(msg)}">فتح واتساب وإرسال الطلب</a>`}
@@ -775,7 +776,35 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cg){const i=cart[+t.dataset.cg];i.grind=t.value;const d=cart.findIndex((x,k)=>k!==+t.dataset.cg&&x.id===i.id&&x.grind===i.grind&&x.note===i.note);if(d>-1){cart[d].qty+=i.qty;cart.splice(+t.dataset.cg,1);saveCart();route()}else saveCart()}});
 window.addEventListener('hashchange',route);
-initChrome();saveCart();loadTags();route();
+/* ====== ربط الطلبات بنظام ERP (13B P4) — مقفول لحد الإطلاق P5 (ERP.on=false): الموقع بيشتغل بالظبط زي النهارده بواتساب ======
+   لما يتفعّل: الطلب بيتسجل في النظام "قيد المراجعة" (السعر والشحن من السيرفر)، ورقم WEB بيتكتب في رسالة واتساب عشان ما يتكررش.
+   لو النظام مش متاح لأي سبب: الطلب بيكمل بواتساب زي النهارده (مسار بديل). ===== */
+let erpTok=null;
+function erpTs(){if(!ERP.on)return;const el=$('#ts');if(!el||el.dataset.r)return;el.dataset.r='1';
+ const go=()=>{try{turnstile.render(el,{sitekey:ERP.siteKey,language:'ar',callback:t=>{erpTok=t},'expired-callback':()=>{erpTok=null}})}catch(e){}};
+ if(window.turnstile)return go();window.erpTsReady=go;
+ if(!document.getElementById('ts-js')){const s=document.createElement('script');s.id='ts-js';s.async=1;s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=erpTsReady';document.head.append(s)}}
+function erpBuild(v,no){const G={beans:'whole_bean',v60:'filter',turkish:'turkish',espresso:'espresso'},en=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ let k=LS.get('erp_key',null);if(!k){k=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));LS.set('erp_key',k)}
+ const pm={cod:'cod',instapay:'instapay',online:'bank_transfer'}[v('cpay')]||'cod';
+ const notes=['رقم الموقع '+no,v('cpay')==='online'?'العميل اختار دفع إلكتروني: ابعتله رابط الدفع':'',...cart.filter(i=>i.note).map(i=>(byId(i.id)?.n||i.id)+': '+i.note),v('cnote')].filter(Boolean).join(' | ').slice(0,500);
+ return{idempotency_key:k,customer:{name:v('cn').slice(0,120),phone:en(v('cph')),governorate:v('cg'),city:v('cc').slice(0,120),address:v('ca').slice(0,300)},payment_method:pm,notes,privacy_accepted:true,
+  lines:cart.map(i=>{const p=byId(i.id);return{product:p.id,size:p.w,grind:p.coffee?(G[i.grind]||'whole_bean'):'none',qty:i.qty}}),client:{subtotal:totals(v('cg')).sub,total:totals(v('cg')).total}}}
+async function erpSend(o,req){const b=$('#co button.btn');if(b){b.disabled=true;b.textContent='جاري إرسال الطلب…'}
+ let a=null;
+ for(let n=0;n<2&&!a;n++){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  const r=await fetch(ERP.api+'/ecom-intake/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({turnstile_token:erpTok,request:req}),signal:ac.signal});clearTimeout(tm);
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.ok)a=j;else if(r.status<500)break}catch(e){}}
+ LS.set('erp_key',null);
+ if(a){o.ref=a.public_ref;o.erpTotal=a.server_total;o.reconfirm=!!a.reconfirm_required;
+  o.msg=o.msg.replace('طلب جديد من الموقع — '+o.no,'طلب من الموقع — '+a.public_ref+' (رقم الموقع '+o.no+')');o.no=a.public_ref;o.status='استلمناه — بانتظار تأكيد الفريق';LS.set('orders',orders)}
+ location.hash='done'}
+function erpCatalog(){if(!ERP.on)return;fetch(ERP.api+'/ecom-catalog').then(r=>r.ok?r.json():null).then(c=>{if(!c||!Array.isArray(c.products))return;
+ const m={};c.products.forEach(x=>m[x.product]=x);
+ for(const p of P){const x=m[p.id];if(!x){p.stock=0;continue}const vs=(x.variants||[]).filter(v=>v.size===p.w);p.stock=vs.some(v=>v.available>0)?1:0;const pr=Number(vs[0]?.price);if(pr>0)p.price=pr}
+ if(!['checkout','done'].includes((location.hash||'').slice(1)))route()}).catch(()=>{})}
+window.addEventListener('hashchange',()=>setTimeout(erpTs,0));
+initChrome();saveCart();loadTags();route();erpTs();erpCatalog();
 }
 </script>
 </body>
