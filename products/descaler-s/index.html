@@ -380,6 +380,43 @@ nav.main{display:none}
  .dots{bottom:12px;left:50%;transform:translateX(-50%)}.sarr{top:262px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* صفحة المنتج الجديدة + كيس حقيقي */
+.card .im>img.mk{object-fit:contain;padding:4% 8% 2%;background:radial-gradient(120% 90% at 50% 35%,#fbf3e7 0%,#ecd8bb 75%)}
+.pd2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.pinfo h1{font-size:clamp(30px,4vw,44px);margin:10px 0 2px;line-height:1.2}
+.peye{display:inline-block;background:#F3DCC4;color:#7A3418;border-radius:999px;padding:4px 14px;font:600 13px "IBM Plex Sans Arabic",Arial}
+.pen{margin:0 0 12px;color:var(--rust);font:500 16px Montserrat,Arial;letter-spacing:.04em}
+.pnotes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.pnotes span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px "IBM Plex Sans Arabic",Arial}.pnotes .ico{width:18px;height:18px;color:var(--rust)}
+.plead{font-size:17px;line-height:1.7;color:var(--ink);margin:0 0 14px}
+.pprice{display:flex;flex-direction:column;padding:12px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}.pprice .price{font-size:36px;line-height:1.1}.pprice .mut{font-size:14px}
+.plbl{display:block;font:700 18px Alexandria,Arial;margin-bottom:10px}
+.gchips.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.gchips.gcards button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;border-radius:14px;padding:10px 6px;font-size:14px;line-height:1.3;text-align:center}
+.gchips.gcards .ico{width:26px;height:26px}
+.pbuy{margin-top:16px;align-items:center;flex-wrap:nowrap;gap:10px}
+.pgal{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;position:sticky;top:96px}
+.pgal .main{grid-column:1;grid-row:1;border-radius:24px;background:radial-gradient(110% 90% at 50% 30%,#fbf2e4 0%,#e7cfae 70%,#d9bb93 100%);padding:clamp(14px,3vw,34px);aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.pgal .main img{width:100%;height:100%;object-fit:contain;box-shadow:none;border-radius:0;filter:drop-shadow(0 18px 24px rgba(42,23,19,.25))}
+.pgal .thumbs{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:10px;margin:0}
+.pgal .thumbs button{aspect-ratio:1/1;background:#f1e2cc;border-radius:14px;border:2px solid var(--line)}
+.pgal .thumbs button.on{border-color:var(--rust)}
+.pgal .thumbs img{object-fit:contain;padding:6px}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.pc h2{font-size:22px;margin:0}.pce{display:block;font-size:13px;color:var(--rust);font-weight:600;margin:2px 0 16px}
+.tn{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.tn div{display:flex;flex-direction:column;align-items:center;gap:8px;width:84px}.tn i{width:68px;height:68px;border-radius:50%;background:#F3DCC4;display:grid;place-items:center;color:#7A3418}.tn .big{width:34px;height:34px}.tn b{font-size:15px}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.pf div{display:flex;flex-direction:column;align-items:center;gap:2px}.pf .ico{width:24px;height:24px;color:var(--rust);margin-bottom:4px}.pf span{font-size:13px;color:var(--mut)}.pf b{font:600 14px "IBM Plex Sans Arabic",Arial;line-height:1.4}
+.sn{display:flex;flex-direction:column;gap:14px;text-align:start}.sn div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px}.sn i{height:8px;border-radius:4px;background:#EFE0CB;overflow:hidden}.sn i b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#C0622C,#7A3418)}.sn em{font-style:normal;font-weight:600;min-width:56px}
+.ostory{margin-top:48px;border-radius:24px;overflow:hidden;background:#381F1A;color:#F6EBDC;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.ostory img{width:100%;height:100%;object-fit:cover;min-height:240px;order:2}.ostory>div{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;justify-content:center}.ostory h2{color:#fff;margin:4px 0 10px;font-size:clamp(24px,3vw,32px)}.ostory p{margin:0;line-height:1.8;font-size:16px;color:#EBDCC8}
+.psec{margin:48px 0 16px;font-size:26px}
+.brew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}.bc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:20px;align-items:center}.bc>div{flex:1;min-width:0}.bc>img{width:min(38%,240px);aspect-ratio:4/5;object-fit:cover;border-radius:14px}.bh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bh .big{width:30px;height:30px;color:var(--rust)}.bh h3{margin:0;font-size:20px}
+.bc dl{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 10px}.bc dt,.bc dd{margin:0;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.bc dt{color:var(--mut);padding-inline-end:16px}.bc dd{font-weight:600;text-align:end}
+.pstore{margin-top:24px;border-top:1px solid var(--line)}
+.grid.prel{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.pd2{grid-template-columns:1fr}.pgal{order:-1;position:static;grid-template-columns:1fr}.pgal .thumbs{grid-column:1;grid-row:2;flex-direction:row}.pgal .thumbs button{width:76px}.pcards{grid-template-columns:1fr}.ostory{grid-template-columns:1fr}.ostory img{order:0;min-height:180px;max-height:220px}.bc{flex-direction:column;align-items:stretch}.bc>img{width:100%;aspect-ratio:16/9}.grid.prel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gchips.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gchips.gcards button{min-height:64px;flex-direction:row}.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -428,7 +465,7 @@ const PIXEL_ID='1864948584778947'; // بكسل ميتا: MR RAED Roastery
 const ERP={on:false,api:'https://mqslawpbmvwtvgaakgmd.supabase.co/functions/v1',siteKey:'0x4AAAAAAG-Zg3a_J8Nh9YVq'}; // ربط الطلبات بنظام ERP: بيتفعّل (on:true) يوم الإطلاق P5 بموافقة المالك فقط
 const ROOT=document.documentElement.dataset.root||'';
 const purl=p=>ROOT+'products/'+p.id+'/';
-const pimgSrc=p=>ROOT+'img/p/'+p.id+'.jpg';
+const MOCK=['brazil-sertao','colombia-tamara','house-blend','colombia-anders','colombia-passion'];const pimgSrc=p=>MOCK.includes(p.id)?ROOT+'img/m/'+p.id+'.webp':ROOT+'img/p/'+p.id+'.jpg';const arw=t=>String(t||'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* ====== البيانات: الأسعار من فودكس — باقي تفاصيل المحاصيل تُراجع من بطاقة كل محصول ====== */
 const CATS=[['all','الكل'],['espresso','محاصيل الإسبريسو'],['filter','محاصيل V60 والفلتر'],['turkish','قهوة تركي مختصة'],['daily','القهوة اليومية والخلطات'],['extras','الماتشا والمكملات'],['tools','أدوات التحضير'],['bundles','العروض والباقات'],['limited','كمية محدودة']];
 const P=[
@@ -442,8 +479,6 @@ const P=[
  d:'محصول V60 بإيحاءات العنب والتوت والفراولة، فنجان فاكهي منعش لمحبي الفلتر.',pro:'معالجة طبيعية لاهوائية تعطي حلاوة فاكهية واضحة وحموضة حمضيات. جرّب نسبة ١:١٦٫٧ على V60 ومياه ٩٢–٩٤°.'},
 {id:'colombia-passion',n:'كولومبيا — باشن فروت',en:'Colombia — Infused Passion Fruit',cat:['filter','limited'],price:500,w:'100 جم',coffee:1,origin:'كولومبيا',region:'',farm:'',variety:'',alt:'',process:'مغسولة / منكّهة',roast:'فاتح',notes:['باشن فروت','زهور','ملمس ناعم'],use:['V60'],acid:'عالية',body:'خفيف',stock:1,st:'passion',ill:'passion',isNew:1,
  d:'باشن فروت ولمسة زهرية بملمس ناعم، فنجان استوائي مختلف للتحضير بالفلتر.',pro:'محصول مغسول ومنكّه بالباشن فروت، محموص فاتح للحفاظ على الإيحاءات الاستوائية والزهرية.'},
-{id:'costa-rica',n:'كوستاريكا — ويست فالي',en:'Costa Rica — West Valley',cat:['filter'],price:600,w:'250 جم',coffee:1,origin:'كوستاريكا',region:'ويست فالي',farm:'عائلة أغيليرا',variety:'',alt:'',process:'طبيعية',roast:'فاتح إلى متوسط',notes:['كرز','عسل','لمسات زهرية'],use:['V60','إسبريسو'],acid:'متوسطة',body:'متوسط',stock:0,st:'costa',
- d:'محصول مفرد من ويست فالي، حلاوة الكرز والعسل مع لمسات زهرية.',pro:'من عائلة أغيليرا بمعالجة طبيعية. يعطي فنجان فلتر حلو ونظيف وإسبريسو فاكهي.'},
 {id:'matcha',n:'ماتشا للاتيه',en:'Matcha Powder',cat:['extras'],price:275,w:'100 جم',coffee:0,use:['مشروبات الحليب'],stock:1,pack:1,ill:'matcha',gal:['img/p/matcha.jpg','img/matcha-back.jpg','img/ill-matcha.jpg'],notes:['درجة المقاهي','لون أخضر زاهي','ساخن أو مثلج'],
  d:'مسحوق ماتشا أخضر بدرجة المقاهي. لونه أخضر زاهي وطعمه نباتي متوازن، وقوامه ناعم وسهل الذوبان. معمول لماتشا لاتيه ساخن أو مثلج.',pro:'',
  rec:[['ماتشا لاتيه ساخن',['أضف ١–٢ جرام من بودرة الماتشا إلى ٦٠ مل ماء ساخن (غير مغلي).','امزج جيدًا بمضرب الماتشا لحد ما تبقى ناعمة.','أضف ٣٠٠ مل حليب ساخن وقلّب جيدًا.','حلِّ حسب الرغبة واستمتع.']],['ماتشا لاتيه بارد',['أضف ١–٢ جرام من بودرة الماتشا إلى ٦٠ مل ماء بارد.','امزج جيدًا بمضرب الماتشا لحد ما تبقى ناعمة.','أضف ٣٠٠ مل حليب بارد مع مكعبات الثلج.','حلِّ حسب الرغبة واستمتع بالانتعاش.']]]},
@@ -528,7 +563,7 @@ addEventListener('hashchange',()=>setTimeout(updBar,0));addEventListener('load',
 const KIND=p=>p.tool?'أدوات':p.cat.includes('extras')?'مكملات':p.origin&&p.origin.startsWith('خلطة')?'بلند':'سينجل أوريجن';
 const SUIT=p=>(p.use||[]).map(u=>u==='V60'?'الفلتر':u==='مشروبات الحليب'?'مشروبات الحليب':u==='تركي'?'القهوة التركي المختصة':'الإسبريسو').join(' و');
 function pimg(p){
- if(p.coffee) return `<img src="${pimgSrc(p)}" alt="عبوة ${esc(p.n)} من الأمام" loading="lazy">`;
+ if(p.coffee) return `<img class="${MOCK.includes(p.id)?'mk':''}" src="${pimgSrc(p)}" alt="عبوة ${esc(p.n)} من الأمام" loading="lazy">`;
  if(p.pack) return `<img class="ill pack" src="${ROOT}img/p/${p.id}.jpg" alt="عبوة ${esc(p.n)} من الأمام" loading="lazy">`;
  if(p.ill) return `<img class="ill" src="${ROOT}img/ill-${p.ill}.jpg" alt="${esc(p.n)}" loading="lazy">`;
  const c=p.c||'#381F1A';
@@ -561,7 +596,7 @@ function home(){
  <button class="sarr prev" data-sl="-1" aria-label="الشريحة السابقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button><button class="sarr next" data-sl="1" aria-label="الشريحة التالية"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button>
  <div class="dots"><button data-go="0" class="on" aria-label="الشريحة ١"></button><button data-go="1" aria-label="الشريحة ٢"></button></div></section>
  <section class="wrap"><div class="feat2"><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8h20v18H2zM22 14h9l6 7v5H22z"/><circle cx="9" cy="28" r="3"/><circle cx="31" cy="28" r="3"/></svg><div><b>شحن لجميع أنحاء مصر</b><span>Nationwide Shipping</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 14h24v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M12 14V9h16v5M20 4v5M14 22h12"/><circle cx="20" cy="22" r="4"/></svg><div><b>محمصة خاصة بنا</b><span>In-House Roastery</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 6h20l6 9-16 19L4 15z"/><path d="M4 15h32M15 6l5 28 5-28"/></svg><div><b>جودة قهوة مختصة</b><span>Specialty Quality</span></div></div><div><svg viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 34C12 24 10 12 20 4c10 8 8 20 0 30z"/><path d="M20 34V12M20 34C14 30 6 28 4 20c8-2 14 4 16 14zM20 34c6-4 14-6 16-14-8-2-14 4-16 14z"/></svg><div><b>محاصيل مختارة بعناية</b><span>Carefully Selected Origins</span></div></div></div></section>
- <section class="wrap" id="collection" style="padding-top:clamp(30px,4vw,50px)"><div class="ttl"><h2>محاصيلنا المميزة</h2><p class="en">OUR COFFEE COLLECTION</p></div><div class="coll"><a class="cc" href="${ROOT}products/colombia-tamara/"><div class="tx"><b>كولومبيا</b><span class="s">تمارا</span><span class="e">Colombia<br>Tamara</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c1.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/costa-rica/"><div class="tx"><b>كوستاريكا</b><span class="s">وست فالي</span><span class="e">Costa Rica<br>West Valley</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c2.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/brazil-sertao/"><div class="tx"><b>البرازيل</b><span class="s">مزرعة سيرتاو</span><span class="e">Brazil<br>Sertão Farm</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c3.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/colombia-anders/"><div class="tx"><b>كولومبيا</b><span class="s">أندرس رودريجيز</span><span class="e">Colombia<br>Anders Rodriguez</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c4.jpg" alt="" loading="lazy"></a></div></section>
+ <section class="wrap" id="collection" style="padding-top:clamp(30px,4vw,50px)"><div class="ttl"><h2>محاصيلنا المميزة</h2><p class="en">OUR COFFEE COLLECTION</p></div><div class="coll"><a class="cc" href="${ROOT}products/colombia-tamara/"><div class="tx"><b>كولومبيا</b><span class="s">تمارا</span><span class="e">Colombia<br>Tamara</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c1.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/brazil-sertao/"><div class="tx"><b>البرازيل</b><span class="s">مزرعة سيرتاو</span><span class="e">Brazil<br>Sertão Farm</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c3.jpg" alt="" loading="lazy"></a><a class="cc" href="${ROOT}products/colombia-anders/"><div class="tx"><b>كولومبيا</b><span class="s">أندرس رودريجيز</span><span class="e">Colombia<br>Anders Rodriguez</span><span class="go">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div><img src="${ROOT}img/d/c4.jpg" alt="" loading="lazy"></a></div></section>
  <section class="band" id="coffees"><div class="wrap"><h2>اختار البن بتاعك</h2>${UL}<p class="mut">اختار البن واختار الطحنة اللي تناسب أداتك.</p>
  <div class="cats" id="hcats">${HCATS.map(c=>`<button data-hcat="${c[0]}" class="${homeCat===c[0]?'on':''}">${c[1]}</button>`).join('')}</div>
  <div class="grid" id="hlist">${homeList()}</div>
@@ -591,38 +626,55 @@ function quizRes(){
 /* ====== صفحة المنتج ====== */
 let gSel='',imgSel=0;
 function gallery(p){
- const G=p.gal?p.gal.map(x=>ROOT+x):p.coffee?[pimgSrc(p),ROOT+'img/bag-photo.jpg',ROOT+'img/bag-back.jpg'].concat(p.ill?[ROOT+'img/ill-'+p.ill+'.jpg']:[]):[];
+ const G=p.gal?p.gal.map(x=>ROOT+x):p.coffee?(MOCK.includes(p.id)?[pimgSrc(p),ROOT+'img/m/bag-back.webp',ROOT+'img/p/'+p.id+'.jpg']:[pimgSrc(p),ROOT+'img/bag-photo.jpg',ROOT+'img/bag-back.jpg']).concat(p.ill?[ROOT+'img/ill-'+p.ill+'.jpg']:[]):[];
  return G;
 }
+const ICO={pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',leaf:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>',mount:'<path d="M3 19l6-10 4 6 2-3 6 7z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',flame:'<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 5 5 5 8 1-1 1.5-2 1.5-3 1.5 1.5 1.5 3.5 1.5 5 0 3-2 6-6 6z"/>',cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>',bean:'<ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(35 12 12)"/><path d="M9 6.5c3 3 3 8 6 11"/>',choc:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14M12 5v14"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',nut:'<path d="M12 4c4 0 7 3 7 8s-3 8-7 8-7-3-7-8 3-8 7-8z"/><path d="M8 9c2 1 6 1 8 0"/>',berry:'<circle cx="9" cy="14" r="4"/><circle cx="15" cy="14" r="4"/><path d="M12 10V5l3-2"/>',flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 4.5a3 3 0 0 1 0 5M12 14.5a3 3 0 0 1 0 5M4.5 12a3 3 0 0 1 5 0M14.5 12a3 3 0 0 1 5 0"/>',citrus:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',turkish:'<path d="M7 9h9l-1 9a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M16 11l5-3"/><path d="M9 5c0-1 1-2 2-2M13 5c0-1 1-2 2-2"/>',beans:'<ellipse cx="9" cy="12" rx="4" ry="6" transform="rotate(25 9 12)"/><ellipse cx="16" cy="12" rx="4" ry="6" transform="rotate(-25 16 12)"/>',espresso:'<path d="M3 7h12"/><path d="M15 7h5"/><path d="M6 7v3a4 4 0 0 0 8 0V7"/><path d="M8 17h4v2H8z"/>',v60:'<path d="M4 6h16l-6 9h-4z"/><path d="M8 19h8"/><path d="M12 15v4"/>'};const ic=(k,c)=>`<svg class="${c||"ico"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||ICO.bean}</svg>`;
+const noteIc=n=>/شوكولا|كاكاو/.test(n)?'choc':/سكر|كراميل|عسل|حلاو/.test(n)?'cube':/مكسرات|بندق|لوز/.test(n)?'nut':/فراولة|توت|كرز|عنب|فاكه|فواكه|باشن/.test(n)?'berry':/زهر|زهور|ورد/.test(n)?'flower':/حمض|ليمون|برتقال/.test(n)?'citrus':'bean';
+const LVL=t=>!t?0:/غامق|كثيف|عالي|مرتفع|ممتلئ|قوي/.test(t)?(/متوسط/.test(t)?4:5):/منخفض|خفيف|فاتح|ناعم/.test(t)?(/متوسط/.test(t)?2:1):3;
 function product(id){
  const p=byId(id);if(!p)return notFound();
  gSel=p.coffee?defGrind(p):'';imgSel=0;
- const rv=LS.get('rev_'+id,[]),sim=P.filter(x=>x.id!==id&&!x.tool&&x.cat.some(c=>p.cat.includes(c))).concat(P.filter(x=>x.id!==id&&x.coffee)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
- const g=p.coffee?GUIDES.find(g=>g.fit.includes(p.cat[0]))||GUIDES[0]:null,G=gallery(p);
- const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
- const eye=p.coffee?(KIND(p)==='بلند'?'بلند':'سينجل أوريجن')+(p.origin?' · '+esc(p.origin):''):esc(KIND(p));
- return `<section class="band" style="padding-top:28px"><div class="wrap"><div class="crumb"><a href="#home">الرئيسية</a> / <a href="#shop">${KIND(p)}</a> / ${esc(p.n)}</div><div class="pd">
- <div>${G.length?`<div class="main"><img id="mainImg" src="${G[0]}" alt="${esc(p.n)}">${p.isNew?'<span class="badge" style="top:22px;inset-inline-start:22px">جديد</span>':''}</div><div class="thumbs">${G.slice(0,4).map((s,i)=>`<button data-img="${s}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:`<div class="main" style="aspect-ratio:4/3">${pimg(p)}</div>`}</div>
- <div><p class="eye">${eye}</p><h1 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:6px">${esc(p.n)}</h1><p class="mut" style="font-size:17px">${esc(p.d)}</p>
- ${p.notes&&p.notes.length?`<div class="chips" style="margin-bottom:12px">${p.notes.map(n=>`<span class="chip" style="font-size:14px;padding:4px 14px;background:#fff;border:1px solid var(--line)">${esc(n)}</span>`).join('')}</div>`:''}
- <p class="price" style="font-size:34px;margin:6px 0">${egp(p.price)} <span class="small mut" style="font:500 15px 'IBM Plex Sans Arabic'">/ ${esc(p.w)}</span></p>${p.stock?'':'<p class="oosnote">غير متوفر حاليًا، ونقدر نبلغك على واتساب أول ما يرجع.</p>'}${p.coffee?`<div class="facts">${[['الأصل',p.origin],['المعالجة',p.process],['التحميص',p.roast],['الأنسب لـ',SUIT(p)],['الوزن',p.w]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('')}</div>`:''}
- ${p.coffee?`<b>الطحنة</b><div class="gchips" style="margin:8px 0 10px">${METHODS.map(m=>`<button data-g="${m[0]}" class="${m[0]===gSel?'on':''}">${m[0]==='beans'?'حبوب كاملة':m[1]}</button>`).join('')}</div>
- <p class="note">الطحنة بتعتمد على الأداة اللي بتستخدمها. لو أداتك مختلفة اكتبها في الملاحظات.</p>
- <label for="pn">ملاحظات على الطحن (اختياري)</label><input id="pn" placeholder="مثال: ماكينة منزلية صغيرة، أو إضافة حبهان">`:`<div class="boxes" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>العبوة</span><b>${esc(p.w)}</b></div><div><span>الاستخدام</span><b>${p.tool?'أدوات التحضير':'مشروبات منزلية'}</b></div></div>`}
- <div class="row" style="margin-top:16px;align-items:center;flex-wrap:nowrap"><div class="qty"><button id="qp" aria-label="أكثر">+</button><span id="qv">١</span><button id="qm" aria-label="أقل">−</button></div>
- ${p.stock?`<button class="btn" id="add" style="flex:1">أضف للسلة</button>`:`<a class="btn ghost" style="flex:1" href="${wa('أخبرني عند توفر: '+p.n)}">أخبرني عند توفرها</a>`}
- <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="المفضلة">${heart(favs.includes(p.id))}</button></div>
- <a class="btn line" id="waOrder" style="width:100%;margin-top:12px" href="#">اطلب على واتساب</a>
- <div class="checks">${p.coffee?'<div>متحمص على دفعات صغيرة، وتاريخ التحميص مكتوب على الكيس</div><div>صالح لمدة سنة من تاريخ التحميص</div>':''}<div>شحن لحد باب البيت في كل المحافظات</div><div>الدفع عند الاستلام متاح</div></div>
- ${p.coffee?`<details open style="margin-top:12px"><summary>بطاقة المحصول</summary><dl class="spec">${row('بلد المنشأ',p.origin)}${row('المنطقة / المزرعة',[p.region,p.farm].filter(Boolean).join(' — '))}${row('الدرجة',p.grade)}${row('السلالة',p.variety)}${row('الارتفاع',p.alt)}${row('المعالجة',p.process)}${row('درجة التحميص',p.roast)}${row('الحموضة',p.acid)}${row('القوام',p.body)}${row('الأنسب لـ',SUIT(p))}</dl></details>
- <details><summary>للمتخصصين</summary><p>${esc(p.pro)}</p></details>
- <details><summary>وصفة مقترحة: ${g.n}</summary><div class="guide"><div><span class="small mut">القهوة</span><b>${g.coffee}</b></div><div><span class="small mut">المياه</span><b>${g.water}</b></div><div><span class="small mut">الحرارة</span><b>${g.temp}</b></div><div><span class="small mut">الوقت</span><b>${g.time}</b></div></div><a href="#guide-${g.id}">الدليل الكامل</a></details>
- <details><summary>التخزين</summary><p>احفظ الكيس مقفول بعيد عن الضوء والحرارة والرطوبة، ومن غير تلاجة. أحسن طعم في الأسابيع الأولى بعد التحميص، والقهوة المطحونة تُستهلك أسرع.</p></details>`:''}
+ const rv=LS.get('rev_'+id,[]),sim=P.filter(x=>x.id!==id&&!x.tool&&x.cat.some(c=>p.cat.includes(c))).concat(P.filter(x=>x.id!==id&&x.coffee)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4);
+ const G=gallery(p);
+ const eye=p.coffee?'قهوة مختصة · '+(KIND(p)==='بلند'?'بلند':'سينجل أوريجن'):esc(KIND(p));
+ const GM={'إسبريسو':'espresso','مشروبات الحليب':'espresso','V60':'v60','تركي':'turkish'};
+ const gl=p.coffee?[...new Set((p.use||[]).map(u=>GM[u]).filter(Boolean))].map(k=>GUIDES.find(g=>g.id===k)).filter(Boolean).slice(0,2):[];
+ const prof=p.coffee?[['pin','المنشأ',p.origin],['leaf','الصنف',p.variety],['mount','الارتفاع',p.alt],['gear','المعالجة',p.process],['flame','التحميص',p.roast],['cup','الاستخدام',(p.use||[]).join(' – ')]].filter(x=>x[2]):[];
+ const sens=p.coffee?[['الحموضة',p.acid],['القوام',p.body],['درجة التحميص',p.roast]].filter(x=>x[1]):[];
+ const GI={turkish:'turkish',beans:'beans',espresso:'espresso',v60:'v60'};
+ return `<section class="band pdp" style="padding-top:22px"><div class="wrap"><div class="crumb"><a href="#home">الرئيسية</a> / <a href="#shop">${KIND(p)}</a> / ${esc(p.n)}</div>
+ <div class="pd2">
+ <div class="pinfo">
+  <span class="peye">${eye}</span>
+  <h1>${esc(p.n)}</h1>${p.en?`<p class="pen">${esc(p.en)}</p>`:''}
+  ${p.notes&&p.notes.length?`<div class="pnotes">${p.notes.map(n=>`<span>${ic(noteIc(n))}${esc(n)}</span>`).join('')}</div>`:''}
+  <p class="plead">${esc(p.d)}</p>
+  <div class="pprice"><span class="price">${egp(p.price)}</span><span class="mut">الوزن الصافي: ${esc(arw(p.w))}</span></div>
+  ${p.stock?'':'<p class="oosnote">غير متوفر حاليًا، ونقدر نبلغك على واتساب أول ما يرجع.</p>'}
+  ${p.coffee?`<b class="plbl">اختار الطحن</b><div class="gchips gcards">${METHODS.map(m=>`<button data-g="${m[0]}" class="${m[0]===gSel?'on':''}">${ic(GI[m[0]])}<span>${m[0]==='beans'?'حبوب كاملة':m[1]}</span></button>`).join('')}</div>
+  <p class="note">الطحنة بتعتمد على الأداة اللي بتستخدمها. لو أداتك مختلفة اكتبها في الملاحظات.</p>
+  <label for="pn">ملاحظات على الطحن (اختياري)</label><input id="pn" placeholder="مثال: ماكينة منزلية صغيرة، أو إضافة حبهان">`:`<div class="boxes" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>العبوة</span><b>${esc(arw(p.w))}</b></div><div><span>الاستخدام</span><b>${p.tool?'أدوات التحضير':'مشروبات منزلية'}</b></div></div>`}
+  <div class="row pbuy"><div class="qty"><button id="qp" aria-label="أكثر">+</button><span id="qv">١</span><button id="qm" aria-label="أقل">−</button></div>
+  ${p.stock?`<button class="btn" id="add" style="flex:1">أضف للسلة — ${egp(p.price)}</button>`:`<a class="btn ghost" style="flex:1" href="${wa('أخبرني عند توفر: '+p.n)}">أخبرني عند توفرها</a>`}
+  <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="المفضلة">${heart(favs.includes(p.id))}</button></div>
+  <a class="btn line" id="waOrder" style="width:100%;margin-top:12px" href="#">اطلب على واتساب</a>
+  <div class="checks">${p.coffee?'<div>متحمص على دفعات صغيرة، وتاريخ التحميص مكتوب على الكيس</div><div>صالح لمدة سنة من تاريخ التحميص</div>':''}<div>شحن لحد باب البيت في كل المحافظات</div><div>الدفع عند الاستلام متاح</div></div>
+ </div>
+ <div class="pgal">${G.length?`<div class="main"><img id="mainImg" src="${G[0]}" alt="${esc(p.n)}">${p.isNew?'<span class="badge" style="top:22px;inset-inline-start:22px">جديد</span>':''}</div>${G.length>1?`<div class="thumbs">${G.slice(0,4).map((s,i)=>`<button data-img="${s}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}`:`<div class="main" style="aspect-ratio:4/3">${pimg(p)}</div>`}</div>
+ </div>
+ ${p.coffee?`<div class="pcards">
+  ${p.notes&&p.notes.length?`<div class="pc"><h2>الإيحاءات</h2><span class="pce">نكهات المحصول</span><div class="tn">${p.notes.map(n=>`<div><i>${ic(noteIc(n),'big')}</i><b>${esc(n)}</b></div>`).join('')}</div></div>`:''}
+  <div class="pc"><h2>بروفايل القهوة</h2><span class="pce">بطاقة المحصول</span><div class="pf">${prof.map(x=>`<div>${ic(x[0])}<span>${x[1]}</span><b>${esc(x[2])}</b></div>`).join('')}</div></div>
+  ${sens.length?`<div class="pc"><h2>الخصائص الحسية</h2><span class="pce">إحساس الكوباية</span><div class="sn">${sens.map(x=>`<div><span>${x[0]}</span><i><b style="width:${LVL(x[1])*20}%"></b></i><em>${esc(x[1])}</em></div>`).join('')}</div></div>`:''}
+ </div>
+ ${p.pro?`<div class="ostory"><img src="${ROOT}img/d/journey4-wide-poster.jpg" alt="مزرعة بن" loading="lazy"><div><span class="pce" style="color:#E9C9A3">حكاية المحصول</span><h2>لكل محصول حكاية</h2><p>${esc(p.pro)}</p></div></div>`:''}
+ ${gl.length?`<h2 class="psec">دليل التحضير</h2><div class="brew">${gl.map(g=>`<div class="bc">${g.id==='espresso'?`<img src="${ROOT}img/d/shot-poster.jpg" alt="استخلاص إسبريسو" loading="lazy">`:''}<div><div class="bh">${ic(g.id==='v60'?'v60':g.id==='turkish'?'turkish':'espresso','big')}<h3>${g.n}</h3></div><dl>${[['القهوة',g.coffee],['المياه',g.water],['الطحنة',g.grind],['الحرارة',g.temp],['الوقت',g.time]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><a href="#guide-${g.id}">الدليل الكامل</a></div></div>`).join('')}</div>`:''}
+ <details class="pstore"><summary>التخزين</summary><p>احفظ الكيس مقفول بعيد عن الضوء والحرارة والرطوبة، ومن غير تلاجة. أحسن طعم في الأسابيع الأولى بعد التحميص، والقهوة المطحونة تُستهلك أسرع.</p></details>`:''}
  ${p.rec?p.rec.map((r,i)=>`<details ${i?'':'open'}><summary>طريقة التحضير: ${r[0]}</summary><ol class="st">${r[1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join(''):''}
  ${rv.length?`<details><summary>تقييمات العملاء (${ar(rv.length)})</summary>${rv.map(r=>`<p><b>${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</b> ${esc(r.t)}</p>`).join('')}
  <form id="rvf"><label for="rs">تقييمك</label><select id="rs"><option value="5">٥ — ممتاز</option><option value="4">٤</option><option value="3">٣</option><option value="2">٢</option><option value="1">١</option></select><label for="rt">رأيك</label><textarea id="rt" maxlength="400"></textarea><p class="err" id="rerr"></p><button class="btn ghost mini">إرسال التقييم</button></form></details>`:''}
- </div></div>
- ${p.stock?`<div class="buybar"><div><b class="price" style="font-size:18px">${egp(p.price)}</b><div class="small mut">${esc(p.w)}</div></div><button class="btn" data-buy="1">أضف للسلة</button></div>`:''}${sim.length?`<h2 style="margin-top:56px">ممكن يعجبك كمان</h2><div class="rel">${sim.map(s=>`<a class="relc" href="${purl(s)}">${s.coffee||s.pack?`<img src="${pimgSrc(s)}" alt="" ${s.pack?'style="object-fit:contain;background:#efe3cf"':''}>`:s.ill?`<img src="${ROOT}img/ill-${s.ill}.jpg" alt="">`:''}<div><h3 style="margin:0">${esc(s.n)}</h3><span class="price" style="font-size:17px">${egp(s.price)}</span></div></a>`).join('')}</div>`:''}</div></section>`;
+ ${p.stock?`<div class="buybar"><div><b class="price" style="font-size:18px">${egp(p.price)}</b><div class="small mut">${esc(arw(p.w))}</div></div><button class="btn" data-buy="1">أضف للسلة</button></div>`:''}${sim.length?`<h2 class="psec">محاصيل أخرى قد تعجبك</h2><div class="grid prel">${sim.map(card).join('')}</div>`:''}</div></section>`;
 }
 function waOrderLink(){const id=curId(),p=byId(id),m=METHODS.find(m=>m[0]===gSel),n=($('#pn')?.value||'').trim();return wa(`عايز أطلب: ${p.n} — ${p.w} × ${qty}${m?'\nالطحنة: '+m[1]:''}${n?'\nملاحظات: '+n:''}`)}
 function curId(){return (location.hash||'#'+(document.documentElement.dataset.start||'')).slice(9)}
