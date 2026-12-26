@@ -462,7 +462,7 @@ const WA='201090041204';
 const SITE='https://www.mrraedcoffee.com/';
 const GA4_ID='';      // معرّف جوجل أناليتكس بعد الاعتماد
 const PIXEL_ID='1864948584778947'; // بكسل ميتا: MR RAED Roastery
-const ERP={on:false,api:'https://mqslawpbmvwtvgaakgmd.supabase.co/functions/v1',siteKey:'0x4AAAAAAG-Zg3a_J8Nh9YVq'}; // ربط الطلبات بنظام ERP: بيتفعّل (on:true) يوم الإطلاق P5 بموافقة المالك فقط
+const ERP={on:false,stock:false,api:'https://mqslawpbmvwtvgaakgmd.supabase.co/functions/v1',siteKey:'0x4AAAAAAG-Zg3a_J8Nh9YVq'}; // ربط الطلبات بنظام ERP: بيتفعّل (on:true)؛ stock:true = التوفر من مخزون النظام (بعد ما المخزون الجاهز يتسجل)، false = التوفر من الموقع زي النهارده. يوم الإطلاق P5 بموافقة المالك فقط
 const ROOT=document.documentElement.dataset.root||'';
 const purl=p=>ROOT+'products/'+p.id+'/';
 const MOCK=['brazil-sertao','colombia-tamara','house-blend','colombia-anders','colombia-passion'];const pimgSrc=p=>MOCK.includes(p.id)?ROOT+'img/m/'+p.id+'.webp':ROOT+'img/p/'+p.id+'.jpg';const arw=t=>String(t||'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -844,23 +844,29 @@ function erpTs(){if(!ERP.on)return;const el=$('#ts');if(!el||el.dataset.r)return
  if(window.turnstile)return go();window.erpTsReady=go;
  if(!document.getElementById('ts-js')){const s=document.createElement('script');s.id='ts-js';s.async=1;s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=erpTsReady';document.head.append(s)}}
 function erpBuild(v,no){const G={beans:'whole_bean',v60:'filter',turkish:'turkish',espresso:'espresso'},en=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
- let k=LS.get('erp_key',null);if(!k){k=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));LS.set('erp_key',k)}
+ const sig=JSON.stringify([en(v('cph')),cart.map(i=>[i.id,i.grind||'',i.qty])]),pe=LS.get('erp_pend',null);let k=pe&&pe.sig===sig?pe.k:null; // نفس الطلب اتبعت قبل كده من غير رد مؤكد: نفس الرقم المميز عشان ما يتكررش
+ if(!k){k=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)))}LS.set('erp_pend',{k,sig});LS.set('erp_key',null)
  const pm={cod:'cod',instapay:'instapay',online:'bank_transfer'}[v('cpay')]||'cod';
  const notes=['رقم الموقع '+no,v('cpay')==='online'?'العميل اختار دفع إلكتروني: ابعتله رابط الدفع':'',...cart.filter(i=>i.note).map(i=>(byId(i.id)?.n||i.id)+': '+i.note),v('cnote')].filter(Boolean).join(' | ').slice(0,500);
  return{idempotency_key:k,customer:{name:v('cn').slice(0,120),phone:en(v('cph')),governorate:v('cg'),city:v('cc').slice(0,120),address:v('ca').slice(0,300)},payment_method:pm,notes,privacy_accepted:true,
   lines:cart.map(i=>{const p=byId(i.id);return{product:p.id,size:p.w,grind:p.coffee?(G[i.grind]||'whole_bean'):'none',qty:i.qty}}),client:{subtotal:totals(v('cg')).sub,total:totals(v('cg')).total}}}
+function erpFresh(){return new Promise(res=>{try{const el=$('#ts');if(!window.turnstile||!el)return res();turnstile.reset(el)}catch(e){return res()}
+ let w=0;const t=setInterval(()=>{if(erpTok||(w+=250)>=10000){clearInterval(t);res()}},250)})}
 async function erpSend(o,req){const b=$('#co button.btn');if(b){b.disabled=true;b.textContent='جاري إرسال الطلب…'}
  let a=null;
- for(let n=0;n<2&&!a;n++){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
-  const r=await fetch(ERP.api+'/ecom-intake/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({turnstile_token:erpTok,request:req}),signal:ac.signal});clearTimeout(tm);
-  const j=await r.json().catch(()=>({}));if(r.ok&&j.ok)a=j;else if(r.status<500)break}catch(e){}}
- LS.set('erp_key',null);
+ let sure=false; // رد مؤكد من السيرفر (اتسجل أو اترفض): وقتها بس الرقم المميز يتمسح
+ for(let n=0;n<2&&!sure;n++){if(n)await erpFresh(); // رمز التحقق بيشتغل مرة واحدة: كل محاولة برمز جديد
+  const tok=erpTok;erpTok=null;
+  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  const r=await fetch(ERP.api+'/ecom-intake/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({turnstile_token:tok,request:req}),signal:ac.signal});clearTimeout(tm);
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){a=j;sure=true}else if(r.status<500&&r.status!==429&&r.status!==403)sure=true}catch(e){}}
+ if(sure)LS.set('erp_pend',null);
  if(a){o.ref=a.public_ref;o.erpTotal=a.server_total;o.reconfirm=!!a.reconfirm_required;
   o.msg=o.msg.replace('طلب جديد من الموقع — '+o.no,'طلب من الموقع — '+a.public_ref+' (رقم الموقع '+o.no+')');o.no=a.public_ref;o.status='استلمناه — بانتظار تأكيد الفريق';ordersSave()}
  location.hash='done'}
 function erpCatalog(){if(!ERP.on)return;fetch(ERP.api+'/ecom-catalog').then(r=>r.ok?r.json():null).then(c=>{if(!c||!Array.isArray(c.products))return;
  const m={};c.products.forEach(x=>m[x.product]=x);
- for(const p of P){const x=m[p.id];if(!x){p.stock=0;continue}const vs=(x.variants||[]).filter(v=>v.size===p.w);p.stock=vs.some(v=>v.available>0)?1:0;const pr=Number(vs[0]?.price);if(pr>0)p.price=pr}
+ for(const p of P){const x=m[p.id];if(!x){if(ERP.stock)p.stock=0;continue}const vs=(x.variants||[]).filter(v=>v.size===p.w);if(ERP.stock)p.stock=vs.some(v=>v.available>0)?1:0;const pr=Number(vs[0]?.price);if(pr>0)p.price=pr}
  if(!['checkout','done'].includes((location.hash||'').slice(1)))route()}).catch(()=>{})}
 window.addEventListener('hashchange',()=>setTimeout(erpTs,0));
 initChrome();saveCart();loadTags();route();erpTs();erpCatalog();
