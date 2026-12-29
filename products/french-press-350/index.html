@@ -828,6 +828,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cg){const i=cart[+t.dataset.cg];i.grind=t.value;const d=cart.findIndex((x,k)=>k!==+t.dataset.cg&&x.id===i.id&&x.grind===i.grind&&x.note===i.note);if(d>-1){cart[d].qty+=i.qty;cart.splice(+t.dataset.cg,1);saveCart();route()}else saveCart()}});
 window.addEventListener('hashchange',route);
 initChrome();saveCart();loadTags();route();
+/* الأسعار والتوفر من لوحة الإدارة — لو ماوصلتش بيفضل الموقع بالبيانات اللي فوق */
+try{fetch(ORDER_DB.replace('web_orders','site_products')+'?select=id,price,stock,hidden',{headers:{apikey:ORDER_KEY,Authorization:'Bearer '+ORDER_KEY}}).then(r=>r.ok?r.json():[]).then(rows=>{let ch=0;(rows||[]).forEach(r=>{const i=P.findIndex(p=>p.id===r.id);if(i<0)return;const p=P[i];if(r.hidden){P.splice(i,1);ch=1;return}const pr=Number(r.price);if(pr>0&&pr!==p.price){p.price=pr;ch=1}const s=r.stock?1:0;if(s!==(p.stock?1:0)){p.stock=s;ch=1}});if(ch){try{saveCart()}catch(e){}route()}}).catch(()=>{})}catch(e){}
 }
 </script>
 </body>
