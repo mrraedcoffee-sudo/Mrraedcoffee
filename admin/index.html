@@ -57,6 +57,8 @@ tbody tr.row:hover{background:#F6EEE3}
 .s-اتشحن{background:#E3F0FB;color:#1F5B8C}
 .s-اتسلم{background:#E5F4EA;color:var(--ok)}
 .s-ملغي{background:#EEE;color:#666}
+.flag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.flagbox{background:#FDECEA;border:1px solid var(--bad);color:var(--bad);border-radius:var(--r);padding:12px 16px;margin:16px 0 0;font-size:14px;line-height:1.7}
 .src{font-size:12px;color:var(--mut)}
 .empty{padding:48px 16px;text-align:center;color:var(--mut)}
 .err{color:var(--bad);font-size:14px;margin:8px 0 0}
@@ -146,7 +148,7 @@ let sb=null, user=null, orders=[], prods=[], tab='orders', fStat='الكل', fRa
 function demoData(){
  const now=Date.now(),h=36e5;
  const mk=(i,ago,name,ph,gov,total,st,src)=>({id:i,created_at:new Date(now-ago*h).toISOString(),order_no:(src==='يدوي'?'M-':'W-')+(2612000+i),customer_name:name,phone:ph,governorate:gov,area:'سموحة',address:'شارع النصر، عمارة ١٢، الدور الثالث',total,payment:'الدفع عند الاستلام',status:st,source:src||'الموقع',note:'',details:'كولومبيا — تمارا × ١ (حبوب كاملة) — ٦٥٠ ج.م\nالبرازيل — سيرادو × ١ (إسبريسو) — ٥١٠ ج.م\nالشحن: مجاني\nالإجمالي: '+total+' ج.م'});
- orders=[mk(1,1,'عميل تجريبي ١','01000000001','الإسكندرية',1160,'جديد'),mk(2,3,'عميل تجريبي ٢','01000000002','القاهرة',705,'جديد'),mk(3,6,'عميل تجريبي ٣','01000000003','الإسكندرية',550,'مؤكد','يدوي'),mk(4,26,'عميل تجريبي ٤','01000000004','كفر الشيخ',960,'اتشحن'),mk(5,50,'عميل تجريبي ٥','01000000005','الإسكندرية',450,'اتسلم'),mk(6,80,'عميل تجريبي ٦','01000000006','الجيزة',275,'ملغي')];
+ orders=[mk(1,1,'عميل تجريبي ١','01000000001','الإسكندرية',1160,'جديد'),Object.assign(mk(2,3,'عميل تجريبي ٢','01000000002','القاهرة',300,'جديد'),{calc_total:757,price_flag:'الإجمالي المكتوب 300 أقل من الصحيح 757'}),mk(3,6,'عميل تجريبي ٣','01000000003','الإسكندرية',550,'مؤكد','يدوي'),mk(4,26,'عميل تجريبي ٤','01000000004','كفر الشيخ',960,'اتشحن'),mk(5,50,'عميل تجريبي ٥','01000000005','الإسكندرية',450,'اتسلم'),mk(6,80,'عميل تجريبي ٦','01000000006','الجيزة',275,'ملغي')];
  prods=[['brazil-sertao','البرازيل — سيرادو',510,'250 جم'],['colombia-tamara','كولومبيا — تمارا',650,'250 جم'],['house-blend','هاوس بلند — التركي المختص',550,'250 جم'],['colombia-anders','كولومبيا — أندرس رودريجيز',450,'100 جم'],['colombia-passion','كولومبيا — باشن فروت',500,'100 جم'],['matcha','ماتشا للاتيه',275,'100 جم'],['frappe','فرابتشي بودر',180,'250 جم'],['french-press','فرنش بريس',900,'قطعة'],['kanaka-1','كنكة قهوة — فردي',200,'قطعة'],['gift-box','صندوق الهدايا',150,'قطعة']].map((x,i)=>({id:x[0],name:x[1],price:x[2],weight:x[3],stock:true,hidden:false,sort:i}));
 }
 
@@ -213,14 +215,14 @@ function ordersView(){
  const cnt=s=>base.filter(o=>s==='الكل'||o.status===s).length;
  $('#main').innerHTML=`<section class="kpis">
   <div class="kpi"><span>طلبات النهارده</span><b>${ar(tO.length)}</b><small>${egp(sum(tO))}</small></div>
-  <div class="kpi"><span>محتاجة تأكيد</span><b style="color:${orders.some(o=>o.status==='جديد')?'var(--bad)':'var(--brown)'}">${ar(orders.filter(o=>o.status==='جديد').length)}</b><small>طلب جديد</small></div>
+  <div class="kpi"><span>محتاجة تأكيد</span><b style="color:${orders.some(o=>o.status==='جديد')?'var(--bad)':'var(--brown)'}">${ar(orders.filter(o=>o.status==='جديد').length)}</b><small>${(n=>n?ar(n)+' منهم فيهم سعر مختلف':'طلب جديد')(orders.filter(o=>o.status==='جديد'&&o.price_flag).length)}</small></div>
   <div class="kpi"><span>طلبات الشهر</span><b>${ar(mO.length)}</b><small>من غير الملغي</small></div>
   <div class="kpi"><span>قيمة طلبات الشهر</span><b>${egp(sum(mO))}</b><small>متوسط الطلب ${egp(mO.length?sum(mO)/mO.length:0)}</small></div></section>
  <div class="bar"><input class="search" id="q" type="search" placeholder="دوّر بالاسم أو الموبايل أو رقم الطلب" value="${esc(q)}" aria-label="بحث">
   <select class="chip" id="rg" aria-label="الفترة">${[['0','النهارده'],['7','آخر ٧ أيام'],['30','آخر ٣٠ يوم'],['all','كل الطلبات']].map(x=>`<option value="${x[0]}" ${fRange===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>
   <button class="btn line" id="csv">تنزيل إكسيل</button></div>
  <div class="bar">${['الكل',...STAT].map(s=>`<button class="chip ${fStat===s?'on':''}" data-s="${s}">${s}<i>${ar(cnt(s))}</i></button>`).join('')}</div>
- <div class="list">${rows.length?`<table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المحافظة</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead><tbody>${rows.map(o=>`<tr class="row" data-id="${o.id}" tabindex="0"><td data-l="رقم الطلب" class="num">${esc(o.order_no)}<div class="src">${esc(o.source||'الموقع')}</div></td><td data-l="العميل"><b>${esc(o.customer_name)}</b><div class="src num" dir="ltr" style="text-align:end">${esc(o.phone)}</div></td><td data-l="المحافظة">${esc(o.governorate||'—')}</td><td data-l="الإجمالي" class="num"><b>${egp(o.total)}</b></td><td data-l="الحالة"><span class="pill ${cls(o.status)}">${esc(o.status)}</span></td><td data-l="الوقت" class="num">${fmtT(o.created_at)}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${orders.length?'مفيش طلبات بالفلتر ده.':'لسه مفيش طلبات متسجلة. أول ما عميل يطلب من الموقع هيظهر هنا، وتقدر تسجل طلبات التليفون من «تسجيل طلب».'}</div>`}</div>`;
+ <div class="list">${rows.length?`<table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المحافظة</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead><tbody>${rows.map(o=>`<tr class="row" data-id="${o.id}" tabindex="0"><td data-l="رقم الطلب" class="num">${esc(o.order_no)}<div class="src">${esc(o.source||'الموقع')}</div></td><td data-l="العميل"><b>${esc(o.customer_name)}</b><div class="src num" dir="ltr" style="text-align:end">${esc(o.phone)}</div></td><td data-l="المحافظة">${esc(o.governorate||'—')}</td><td data-l="الإجمالي" class="num"><b>${egp(o.total)}</b></td><td data-l="الحالة"><span class="pill ${cls(o.status)}">${esc(o.status)}</span>${o.price_flag?'<div><span class="flag" title="'+esc(o.price_flag)+'">⚠️ راجع السعر</span></div>':''}</td><td data-l="الوقت" class="num">${fmtT(o.created_at)}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${orders.length?'مفيش طلبات بالفلتر ده.':'لسه مفيش طلبات متسجلة. أول ما عميل يطلب من الموقع هيظهر هنا، وتقدر تسجل طلبات التليفون من «تسجيل طلب».'}</div>`}</div>`;
  $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;ordersView();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
  $('#rg').onchange=e=>{fRange=e.target.value;ordersView()};
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{fStat=b.dataset.s;ordersView()});
@@ -237,6 +239,7 @@ function openOrder(id){
  const o=orders.find(x=>x.id===id);if(!o)return;
  const w=document.createElement('div');w.innerHTML=`<div class="ov" id="ov"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="تفاصيل الطلب">
  <div style="display:flex;justify-content:space-between;align-items:start;gap:16px"><div><h2>طلب ${esc(o.order_no)}</h2><span class="mut num">${fmtT(o.created_at)} · ${esc(o.source||'الموقع')}</span></div><button class="btn line" id="cx" aria-label="قفل">قفل</button></div>
+ ${o.price_flag?`<div class="flagbox" role="alert"><b>⚠️ راجع قبل التأكيد</b><br>${esc(o.price_flag)}${o.calc_total!=null?`<br>الإجمالي الصحيح بأسعار اللوحة: <b class="num">${egp(o.calc_total)}</b> — المكتوب في الطلب: <b class="num">${egp(o.total)}</b>`:''}</div>`:''}
  <div class="dl"><div><span>العميل</span><b>${esc(o.customer_name)}</b></div><div><span>الموبايل</span><b dir="ltr">${esc(o.phone)}</b></div><div><span>العنوان</span><b>${esc([o.governorate,o.area,o.address].filter(Boolean).join(' — '))}</b></div><div><span>الدفع</span><b>${esc(o.payment||'—')}</b></div><div><span>الإجمالي</span><b class="num">${egp(o.total)}</b></div></div>
  <div class="row2"><a class="btn gold" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${phoneWa(o.phone)}">واتساب العميل</a><a class="btn line" style="display:grid;place-items:center;text-decoration:none" href="tel:${esc(o.phone)}">اتصال</a></div>
  <label class="l">تفاصيل الطلب</label><pre class="det">${esc(o.details||'—')}</pre>
